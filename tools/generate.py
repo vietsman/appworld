@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""Generate the AppWorld Revival static store from catalog.json.
+
+Output (default ./_site) is a plain static tree served by GitHub Pages:
+  catalog.json                     machine catalog for the client
+  ClientAPI/usfpage/*.xml          store home + per-segment pages
+  ClientAPI/contentpage/<id>.xml   app detail pages
+  ClientAPI/categorypage/<id>.xml  category listings
+  ClientAPI/vendorpage/<id>.xml    vendor listings
+  ClientAPI/availablestores.xml    store availability
+  storeconfig.xml                  ClientAPI-style client settings
+  images/icons/<id>.png            generated icon placeholders
+  images/screenshots/<id>-N.png    generated screenshot placeholders
+  index.html                       human landing page
+
+Usage: python3 tools/generate.py [--out _site] [--check]
+"""
+
+import argparse
+import json
+import math
+import os
+import shutil
+import struct
+import sys
+import zlib
+from xml.sax.saxutils import escape, quoteattr
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+ICON_SIZE = 144
+SHOT_W, SHOT_H = 720, 1280
+
+# Distinct placeholder palettes, picked by app index.
+PALETTES = [
+    ((0x1B, 0x5E, 0x20), (0xA5, 0xD6, 0xA7)),
+    ((0x0D, 0x47, 0xA1), (0x90, 0xCA, 0xF9)),
+    ((0x4A, 0x14, 0x8C), (0xCE, 0x93, 0xD8)),
+    ((0x8C, 0x2A, 0x0A), (0xFF, 0xAB, 0x91)),
+    ((0x00, 0x4D, 0x40), (0x80, 0xCB, 0xC4)),
+    ((0x33, 0x33, 0x1A), (0xFF, 0xF5, 0x9D)),
+    ((0x1A, 0x23, 0x7E), (0x9F, 0xA8, 0xDA)),
+    ((0x5B, 0x2A, 0x00), (0xFF, 0xCC, 0x80)),
+    ((0x37, 0x00, 0x47), (0xE0, 0xB0, 0xFF)),
+    ((0x00, 0x29, 0x3B), (0x84, 0xFF, 0xFF)),
+    ((0x15, 0x15, 0x15), (0xCF, 0xCF, 0xCF)),
+    ((0x62, 0x00, 0x20), (0xFF, 0x80, 0x9B)),
+]
+
+
+def png_bytes(width, height, rows):
+    """rows: list of bytearray, each width*3 RGB bytes."""
+    raw = b"".join(b"\x00" + bytes(r) for r in rows)
+
+    def chunk(tag, payload):
+        return (struct.pack(">I", len(payload)) + tag + payload
+                + struct.pack(">I", zlib.crc32(tag + payload) & 0xFFFFFFFF))
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+            + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+
+
+def write_png(path, width, height, rows):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as fh:
+        fh.write(png_bytes(width, height, rows))
+
+
+def blend(a, b, t):
+    return int(a + (b - a) * t)
+
+
+def icon_rows(index):
+    bg, fg = PALETTES[index % len(PALETTES)]
+    rows = []
+    cx = cy = ICON_SIZE / 2.0
+    radius = ICON_SIZE * 0.34
+    for y in range(ICON_SIZE):
+        row = bytearray()
+        for x in range(ICON_SIZE):
+            # rounded-square background
+            edge = 12
+            inside = (edge <= x < ICON_SIZE - edge and edge <= y < ICON_SIZE - edge)
+            if not inside:
+                row += bytes(bg)
+                continue
+            # diagonal sheen
+            t = ((x + y) % ICON_SIZE) / float(ICON_SIZE)
+            r = blend(bg[0], fg[0], 0.25 + 0.5 * t)
+            g = blend(bg[1], fg[1], 0.25 + 0.5 * t)
+            b = blend(bg[2], fg[2], 0.25 + 0.5 * t)
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy)
+            kind = index % 4
+            if kind == 0 and d < radius:  # disc
+                r, g, b = 255, 255, 255
+            elif kind == 1 and abs(dx) < radius * 0.5 and abs(dy) < radius:  # bar
+                r, g, b = 255, 255, 255
+            elif kind == 2 and abs(dx) + abs(dy) < radius * 1.3:  # diamond
+                r, g, b = 255, 255, 255
+            elif kind == 3 and (x // 18 + y // 18) % 2 == 0 and d < radius * 1.2:  # checker
+                r, g, b = 255, 255, 255
+            row += bytes((r, g, b))
+        rows.append(row)
+    return rows
+
+
+def screenshot_rows(index, shot):
+    bg, fg = PALETTES[index % len(PALETTES)]
+    rows = []
+    header = 180 + 40 * shot
+    for y in range(SHOT_H):
+        t = y / float(SHOT_H)
+        base = (blend(bg[0], 255, 0.15 + 0.2 * t),
+                blend(bg[1], 255, 0.15 + 0.2 * t),
+                blend(bg[2], 255, 0.15 + 0.2 * t))
+        row = bytearray()
+        for x in range(SHOT_W):
+            r, g, b = base
+            if header <= y < header + 90:  # title bar
+                r, g, b = fg
+            elif 300 + 60 * shot <= y < 300 + 60 * shot + 260 and 60 <= x < SHOT_W - 60:
+                r, g, b = 255, 255, 255  # card
+            elif 620 + 40 * shot <= y < 660 + 40 * shot and 100 <= x < SHOT_W - 100:
+                r, g, b = fg  # text line
+            elif 700 + 40 * shot <= y < 730 + 40 * shot and 100 <= x < SHOT_W - 300:
+                r, g, b = fg
+            row += bytes((r, g, b))
+        rows.append(row)
+    return rows
+
+
+def xml_doc(body):
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + body + "\n"
+
+
+def app_by_id(catalog, app_id):
+    for app in catalog["apps"]:
+        if app["id"] == app_id:
+            return app
+    raise KeyError(app_id)
+
+
+def vendor_name(catalog, vendor_id):
+    for vendor in catalog["vendors"]:
+        if vendor["id"] == vendor_id:
+            return vendor["name"]
+    return vendor_id
+
+
+def category_title(catalog, category_id):
+    for cat in catalog["categories"]:
+        if cat["id"] == category_id:
+            return cat["title"]
+    return category_id
+
+
+def content_ref(app):
+    return ('<content id=%s type=%s name=%s vendor=%s icon=%s price=%s rating="%s"/>'
+            % (quoteattr(app["id"]), quoteattr("media" if app["productType"] in (5, 6) else "app"),
+               quoteattr(app["name"]), quoteattr(app["vendor"] if "vendor" in app else ""),
+               quoteattr("images/icons/%s.png" % app["id"]), quoteattr(app["price"]),
+               app["rating"]))
+
+
+def render_usfpage(catalog, segment):
+    apps = [a for a in catalog["apps"] if a["productType"] == segment["productType"]]
+    featured = [a for a in apps if a.get("featured")]
+    body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
+            % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
+    if featured:
+        body.append('  <panel id="featured" name="Featured" type="carousel">')
+        for app in featured:
+            body.append("    " + content_ref(app))
+        body.append("  </panel>")
+    body.append('  <panel id="all" name="%s" type="grid">' % escape(segment["title"]))
+    for app in apps:
+        body.append("    " + content_ref(app))
+    body.append("  </panel>")
+    body.append("</page>")
+    return xml_doc("\n".join(body))
+
+
+def render_contentpage(catalog, app):
+    vendor = vendor_name(catalog, app["vendorId"])
+    body = ['<page id=%s pagetype="contentpage" name=%s>'
+            % (quoteattr(app["id"]), quoteattr(app["name"]))]
+    package_attr = ""
+    if os.path.exists(os.path.join(ROOT, "packages", app["id"] + ".bar")):
+        package_attr = " package=%s" % quoteattr("packages/%s.bar" % app["id"])
+    body.append('  <content id=%s type=%s name=%s vendor=%s vendorid=%s category=%s '
+                'producttype="%d" version=%s releasedate=%s rating="%s" reviewcount="%d" '
+                'price=%s size="%d" icon=%s>'
+                % (quoteattr(app["id"]),
+                   quoteattr("media" if app["productType"] in (5, 6) else "app"),
+                   quoteattr(app["name"]), quoteattr(vendor), quoteattr(app["vendorId"]),
+                   quoteattr(app["category"]), app["productType"], quoteattr(app["version"]),
+                   quoteattr(app["releaseDate"]), app["rating"], app["reviewCount"],
+                   quoteattr(app["price"]), app["size"],
+                   quoteattr("images/icons/%s.png" % app["id"])) + package_attr + ">")
+    body.append("    <shortdescription>%s</shortdescription>" % escape(app["shortDescription"]))
+    body.append("    <description>%s</description>" % escape(app["description"]))
+    body.append("    <images>")
+    for n in range(1, app["screenshots"] + 1):
+        body.append('      <image src=%s/>' % quoteattr("images/screenshots/%s-%d.png" % (app["id"], n)))
+    body.append("    </images>")
+    body.append("  </content>")
+    body.append("</page>")
+    return xml_doc("\n".join(body))
+
+
+def render_categorypage(catalog, cat):
+    apps = [a for a in catalog["apps"] if a["category"] == cat["id"]]
+    body = ['<page id=%s pagetype="categorypage" name=%s>'
+            % (quoteattr(cat["id"]), quoteattr(cat["title"]))]
+    body.append('  <panel id="all" name=%s type="grid">' % quoteattr(cat["title"]))
+    for app in apps:
+        body.append("    " + content_ref(app))
+    body.append("  </panel>")
+    body.append("</page>")
+    return xml_doc("\n".join(body))
+
+
+def render_vendorpage(catalog, vendor):
+    apps = [a for a in catalog["apps"] if a["vendorId"] == vendor["id"]]
+    body = ['<page id=%s pagetype="vendorpage" name=%s>'
+            % (quoteattr(vendor["id"]), quoteattr(vendor["name"]))]
+    body.append('  <panel id="all" name=%s type="grid">' % quoteattr(vendor["name"]))
+    for app in apps:
+        body.append("    " + content_ref(app))
+    body.append("  </panel>")
+    body.append("</page>")
+    return xml_doc("\n".join(body))
+
+
+def render_storeconfig(catalog):
+    store = catalog["store"]
+    lines = ["<storeconfig>",
+             '  <options name="App World Server Host Urls" producttypes="App World Server Host Urls">',
+             "    <option name=\"production\">%s</option>" % escape(store["baseUrl"].split("//", 1)[1].rstrip("/")),
+             "  </options>",
+             '  <options name="Deep Links" producttypes="Deep Links">',
+             '    <option name="usfpage" url="usfpage"><![CDATA[%%2usfpage/]]></option>',
+             '    <option name="contentpage" url="contentpage"><![CDATA[%%2contentpage/%%1/]]></option>',
+             '    <option name="categorypage" url="categorypage"><![CDATA[%%2categorypage/%%1/]]></option>',
+             '    <option name="vendorpage" url="vendorpage"><![CDATA[%%2vendorpage/%%1/]]></option>',
+             "  </options>",
+             '  <options name="Cache Times" producttypes="Cache">',
+             '    <option name="response">2880</option>',
+             '    <option name="images">7200</option>',
+             "  </options>",
+             '  <options name="Analytics Settings" producttypes="Analytics Settings">',
+             '    <option name="ccl">false</option>',
+             '    <option name="mixpanel">false</option>',
+             "  </options>",
+             "</storeconfig>"]
+    return xml_doc("\n".join(lines))
+
+
+def render_index(catalog):
+    store = catalog["store"]
+    cards = []
+    for app in catalog["apps"]:
+        cards.append(
+            '<li><img src="images/icons/%s.png" width="48" height="48" alt="">'
+            '<strong>%s</strong><span>%s &middot; %s &middot; %s</span></li>'
+            % (app["id"], escape(app["name"]), escape(vendor_name(catalog, app["vendorId"])),
+               escape(category_title(catalog, app["category"])), escape(app["price"])))
+    return """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem auto;max-width:46rem;padding:0 1rem;color:#111}
+h1{margin-bottom:.2rem} .tag{color:#555;margin-top:0}
+ul{list-style:none;padding:0} li{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid #eee}
+li span{color:#666;font-size:.85rem;display:block} li strong{display:block}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:4px}
+</style></head><body>
+<h1>%s</h1><p class="tag">%s</p>
+<p>Store base: <code>%s</code></p>
+<p>Machine catalog: <a href="catalog.json">catalog.json</a> &middot;
+ClientAPI pages: <a href="ClientAPI/usfpage/apps.xml">ClientAPI/usfpage/apps.xml</a></p>
+<ul>%s</ul>
+</body></html>
+""" % (escape(store["name"]), escape(store["name"]), escape(store["tagline"]),
+       escape(store["baseUrl"]), "\n".join(cards))
+
+
+def generate(out_dir, check=False):
+    with open(os.path.join(ROOT, "catalog.json"), encoding="utf-8") as fh:
+        catalog = json.load(fh)
+    for app in catalog["apps"]:
+        app["vendor"] = vendor_name(catalog, app["vendorId"])
+
+    if check:
+        missing = []
+        for app in catalog["apps"]:
+            for rel in ["images/icons/%s.png" % app["id"]] + [
+                    "images/screenshots/%s-%d.png" % (app["id"], n)
+                    for n in range(1, app["screenshots"] + 1)]:
+                if not os.path.exists(os.path.join(out_dir, rel)):
+                    missing.append(rel)
+        if missing:
+            print("missing generated files: %d" % len(missing), file=sys.stderr)
+            return 1
+        print("catalog ok: %d apps, %d vendors, %d categories"
+              % (len(catalog["apps"]), len(catalog["vendors"]), len(catalog["categories"])))
+        return 0
+
+    if os.path.isdir(out_dir):
+        shutil.rmtree(out_dir)
+    os.makedirs(out_dir)
+
+    def emit(rel, text):
+        path = os.path.join(out_dir, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    emit("catalog.json", json.dumps(catalog, indent=2) + "\n")
+    emit("storeconfig.xml", render_storeconfig(catalog))
+    emit("index.html", render_index(catalog))
+    emit("ClientAPI/availablestores.xml",
+         xml_doc('<page id="stores" pagetype="availablestores"><store id="default" name=%s url=%s/></page>'
+                 % (quoteattr(catalog["store"]["name"]), quoteattr(catalog["store"]["baseUrl"].rstrip("/")))))
+    for segment in catalog["segments"]:
+        emit("ClientAPI/usfpage/%s.xml" % segment["id"], render_usfpage(catalog, segment))
+    for app in catalog["apps"]:
+        emit("ClientAPI/contentpage/%s.xml" % app["id"], render_contentpage(catalog, app))
+        write_png(os.path.join(out_dir, "images/icons/%s.png" % app["id"]),
+                  ICON_SIZE, ICON_SIZE, icon_rows(catalog["apps"].index(app)))
+        for n in range(1, app["screenshots"] + 1):
+            write_png(os.path.join(out_dir, "images/screenshots/%s-%d.png" % (app["id"], n)),
+                      SHOT_W, SHOT_H, screenshot_rows(catalog["apps"].index(app), n - 1))
+    for cat in catalog["categories"]:
+        emit("ClientAPI/categorypage/%s.xml" % cat["id"], render_categorypage(catalog, cat))
+    for vendor in catalog["vendors"]:
+        emit("ClientAPI/vendorpage/%s.xml" % vendor["id"], render_vendorpage(catalog, vendor))
+
+    # Optional real packages, if the packaging sub-project produced any.
+    pkg_src = os.path.join(ROOT, "packages")
+    if os.path.isdir(pkg_src):
+        shutil.copytree(pkg_src, os.path.join(out_dir, "packages"))
+
+    print("generated %s" % out_dir)
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=os.path.join(ROOT, "_site"))
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    sys.exit(generate(args.out, check=args.check))
+
+
+if __name__ == "__main__":
+    main()
