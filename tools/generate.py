@@ -258,22 +258,20 @@ def render_subscriptions(catalog):
 
 
 def render_locker_page(page_id, pagetype, title, catalog):
-    # Locker-style pages need at least one link in the panel: the client's
-    # update step for an empty panel never completes and stalls the startup
-    # state machine.
-    body = ['<page id=%s pagetype=%s name=%s displayname=%s>'
-            % (quoteattr(page_id), quoteattr(pagetype), quoteattr(title), quoteattr(title))]
-    body.append('  <panel id="all" type="1" displayname=%s maxrows="100" maxcolumns="1">'
-                % quoteattr(title))
+    # Locker-style pages are parsed by sub_AFA30, which requires a <locker>
+    # root; its <content> children are appended to the page's link list.
     app = catalog["apps"][0]
-    body.append('    <link id=%s displaystyle="2" listdisplaytype="content-stack-item" '
-                'name=%s displayname=%s subtitle=%s url=%s icon=%s/>'
-                % (quoteattr(app["id"]), quoteattr(app["id"]), quoteattr(app["name"]),
-                   quoteattr(vendor_name(catalog, app["vendorId"])),
-                   quoteattr("contentpage/%s/" % app["id"]),
-                   quoteattr("images/icons/%s.png" % app["id"])))
-    body.append("  </panel>")
-    body.append("</page>")
+    body = ['<locker id=%s pagetype=%s name=%s displayname=%s>'
+            % (quoteattr(page_id), quoteattr(pagetype), quoteattr(title), quoteattr(title))]
+    body.append('  <content id=%s type="app" rating="%s">'
+                % (quoteattr(app["id"]), app["rating"]))
+    body.append('    <name>%s</name>' % escape(app["name"]))
+    body.append('    <shortdescription>%s</shortdescription>' % escape(app["shortDescription"]))
+    body.append('    <description>%s</description>' % escape(app["description"]))
+    body.append('    <vendor><id>%s</id><name>%s</name></vendor>'
+                % (escape(app["vendorId"]), escape(vendor_name(catalog, app["vendorId"]))))
+    body.append("  </content>")
+    body.append("</locker>")
     return xml_doc("\n".join(body))
 
 
