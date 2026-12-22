@@ -165,11 +165,12 @@ def content_ref(app):
 
 
 # --- storefront page vocabulary (reverse engineered from libAppWorldStoreFront) ---
-# <page> is the response root.  A type-9 panel builds the segment bar from its
-# <link> children: linktype 9 is a tab (tabgroup names it), linktype 8 ends the
-# tab list, and following links are grouped into each tab by their groupby
-# attribute.  listdisplaytype selects the row QML (content-stack-item,
-# 4-col-grid-icon, music-track, ...).
+# <page> is the response root.  A type-9 panel (placed last) builds the segment
+# bar from its <link> children: linktype 9 is a tab named by tabgroup.  Body
+# panels carry groupby=<tabgroup>; every panel whose groupby matches a tab is
+# inserted into that tab's GroupDataModel (sub_113B34 -> insertList).  A row
+# link's listdisplaytype selects the row QML (content-stack-item, music-track,
+# 4-col-grid-icon, promotion-banner, page-header, ...).
 
 def link_tab(segment):
     return ('<link id=%s linktype="9" tabgroup=%s displayname=%s name=%s/>'
@@ -179,9 +180,9 @@ def link_tab(segment):
 
 def link_app(catalog, segment, app):
     kind = "music-track" if app["productType"] == 5 else "content-stack-item"
-    return ('<link id=%s groupby=%s listdisplaytype=%s name=%s displayname=%s subtitle=%s '
+    return ('<link id=%s listdisplaytype=%s name=%s displayname=%s subtitle=%s '
             'url=%s icon=%s ratinglevel="%d" producttype="%d"/>'
-            % (quoteattr(app["id"]), quoteattr(segment["id"]), quoteattr(kind),
+            % (quoteattr(app["id"]), quoteattr(kind),
                quoteattr(app["id"]), quoteattr(app["name"]),
                quoteattr(vendor_name(catalog, app["vendorId"])),
                quoteattr("contentpage/%s/" % app["id"]),
@@ -192,15 +193,16 @@ def link_app(catalog, segment, app):
 def render_usfpage(catalog, segment):
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
-    body.append('  <panel id="main" type="9" displayname=%s maxrows="100" maxcolumns="1">'
-                % quoteattr(segment["title"]))
     for seg in catalog["segments"]:
-        body.append("    " + link_tab(seg))
-    body.append('    <link id="tab_separator" linktype="8"/>')
-    for seg in catalog["segments"]:
+        body.append('  <panel id=%s groupby=%s maxrows="100" maxcolumns="1">'
+                    % (quoteattr("content_" + seg["id"]), quoteattr(seg["id"])))
         for app in catalog["apps"]:
             if app["productType"] == seg["productType"]:
                 body.append("    " + link_app(catalog, seg, app))
+        body.append("  </panel>")
+    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab(seg))
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
