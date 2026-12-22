@@ -207,6 +207,13 @@ def link_app(catalog, segment, app):
 def render_usfpage(catalog, segment):
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
+    body.append('  <panel id="tabs-actions" type="7" displayname="Tabs">')
+    for seg in catalog["segments"]:
+        body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" url=%s/>'
+                    % (quoteattr("tab_" + seg["id"]), quoteattr(seg["id"]),
+                       quoteattr(seg["title"]), quoteattr(seg["title"]),
+                       quoteattr("usfpage/")))
+    body.append("  </panel>")
     body.append('  <panel id="tabs-dropdown" type="25" displayname="Tabs">')
     for seg in catalog["segments"]:
         body.append("    " + link_tab_dropdown(seg))
