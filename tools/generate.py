@@ -178,6 +178,16 @@ def link_tab(segment):
                quoteattr(segment["title"]), quoteattr(segment["id"])))
 
 
+def link_tab_dropdown(segment):
+    # type-25 panels render a DropDown; its options use the link subtitle as
+    # the option text and the last link's displayname as the control title.
+    return ('<link id=%s linktype="9" displaystyle="20" tabgroup=%s displayname=%s '
+            'subtitle=%s name=%s/>'
+            % (quoteattr("dd_" + segment["id"]), quoteattr(segment["id"]),
+               quoteattr(segment["title"]), quoteattr(segment["title"]),
+               quoteattr(segment["id"])))
+
+
 def link_app(catalog, segment, app):
     kind = "music-track" if app["productType"] == 5 else "content-stack-item"
     # displaystyle selects the carousel card class in sub_1787F0:
@@ -197,6 +207,10 @@ def link_app(catalog, segment, app):
 def render_usfpage(catalog, segment):
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
+    body.append('  <panel id="tabs-dropdown" type="25" displayname="Tabs">')
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab_dropdown(seg))
+    body.append("  </panel>")
     for seg in catalog["segments"]:
         body.append('  <panel id=%s groupby=%s maxrows="100" maxcolumns="1">'
                     % (quoteattr("content_" + seg["id"]), quoteattr(seg["id"])))
