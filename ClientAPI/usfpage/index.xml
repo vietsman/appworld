@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="apps" pagetype="usfpage" name="Apps" usepagination="false">
   <panel id="tabs-actions" type="7" displayname="Tabs">
-    <link id="tab_apps" name="apps" displayname="Apps" subtitle="Apps" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/usfpage/"/>
-    <link id="tab_games" name="games" displayname="Games" subtitle="Games" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/usfpage/"/>
-    <link id="tab_music" name="music" displayname="Music" subtitle="Music" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/usfpage/"/>
-    <link id="tab_video" name="video" displayname="Video" subtitle="Video" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/usfpage/"/>
+    <link id="tab_apps" name="apps" displayname="Apps" subtitle="Apps" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/ClientAPI/usfpage/"/>
+    <link id="tab_games" name="games" displayname="Games" subtitle="Games" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/ClientAPI/usfpage/"/>
+    <link id="tab_music" name="music" displayname="Music" subtitle="Music" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/ClientAPI/usfpage/"/>
+    <link id="tab_video" name="video" displayname="Video" subtitle="Video" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/ClientAPI/usfpage/"/>
   </panel>
   <panel id="tabs-dropdown" type="25" displayname="Tabs">
     <link id="dd_apps" linktype="9" displaystyle="20" tabgroup="apps" displayname="Apps" subtitle="Apps" name="apps"/>

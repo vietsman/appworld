@@ -214,7 +214,7 @@ def render_usfpage(catalog, segment):
         body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" displaystyle="20" url=%s/>'
                     % (quoteattr("tab_" + seg["id"]), quoteattr(seg["id"]),
                        quoteattr(seg["title"]), quoteattr(seg["title"]),
-                       quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/usfpage/")))
+                       quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/usfpage/")))
     body.append("  </panel>")
     body.append('  <panel id="tabs-dropdown" type="25" displayname="Tabs">')
     for seg in catalog["segments"]:
@@ -244,7 +244,7 @@ def render_availablestores(catalog):
     # (a space makes the client's PPS write fail with EINVAL).
     body.append('    <link id="default" name="url" displayname=%s url=%s/>'
                 % (quoteattr(catalog["store"]["name"]),
-                   quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/usfpage/")))
+                   quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/usfpage/")))
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
@@ -342,7 +342,7 @@ def render_storeconfig(catalog):
     store = catalog["store"]
     lines = ["<storeconfig>",
              '  <options name="App World Server Host Urls" producttypes="App World Server Host Urls">',
-             "    <option name=\"production\">%s</option>" % escape(store["baseUrl"].split("//", 1)[1].rstrip("/")),
+             "    <option name=\"production\">%s</option>" % escape(store["baseUrl"].split("//", 1)[1].split("/")[0]),
              "  </options>",
              '  <options name="Deep Links" producttypes="Deep Links">',
              '    <option name="usfpage" url="usfpage"><![CDATA[%%2usfpage/]]></option>',
