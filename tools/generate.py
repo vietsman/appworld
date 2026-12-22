@@ -242,10 +242,38 @@ def render_availablestores(catalog):
 
 
 def render_mypreloadeditems(catalog):
-    body = ['<page id="preloaded" pagetype="mypreloadeditems" name="Preloaded">',
-            '  <panel id="all" type="1" displayname="Preloaded" maxrows="100" maxcolumns="1">',
-            "  </panel>",
-            "</page>"]
+    return render_locker_page("preloaded", "mypreloadeditems", "Preloaded", catalog)
+
+
+def render_myitems(catalog):
+    return render_locker_page("myitems", "myitems", "My Apps", catalog)
+
+
+def render_purchasehistory(catalog):
+    return render_locker_page("history", "mypurchasehistory", "Purchase History", catalog)
+
+
+def render_subscriptions(catalog):
+    return render_locker_page("subs", "mysubscriptions", "Subscriptions", catalog)
+
+
+def render_locker_page(page_id, pagetype, title, catalog):
+    # Locker-style pages need at least one link in the panel: the client's
+    # update step for an empty panel never completes and stalls the startup
+    # state machine.
+    body = ['<page id=%s pagetype=%s name=%s displayname=%s>'
+            % (quoteattr(page_id), quoteattr(pagetype), quoteattr(title), quoteattr(title))]
+    body.append('  <panel id="all" type="1" displayname=%s maxrows="100" maxcolumns="1">'
+                % quoteattr(title))
+    app = catalog["apps"][0]
+    body.append('    <link id=%s displaystyle="2" listdisplaytype="content-stack-item" '
+                'name=%s displayname=%s subtitle=%s url=%s icon=%s/>'
+                % (quoteattr(app["id"]), quoteattr(app["id"]), quoteattr(app["name"]),
+                   quoteattr(vendor_name(catalog, app["vendorId"])),
+                   quoteattr("contentpage/%s/" % app["id"]),
+                   quoteattr("images/icons/%s.png" % app["id"])))
+    body.append("  </panel>")
+    body.append("</page>")
     return xml_doc("\n".join(body))
 
 
@@ -398,6 +426,11 @@ def generate(out_dir, check=False):
     preloads = render_mypreloadeditems(catalog)
     emit("ClientAPI/mypreloadeditems", preloads)
     emit("ClientAPI/mypreloadeditems.xml", preloads)
+    for name, text in (("myitems", render_myitems(catalog)),
+                       ("mypurchasehistory", render_purchasehistory(catalog)),
+                       ("mysubscriptions", render_subscriptions(catalog))):
+        emit("ClientAPI/%s" % name, text)
+        emit("ClientAPI/%s.xml" % name, text)
     home = render_usfpage(catalog, catalog["segments"][0])
     emit("ClientAPI/usfpage/index.html", home)
     emit("ClientAPI/usfpage/index.xml", home)
