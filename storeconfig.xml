@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <storeconfig>
   <options name="App World Server Host Urls" producttypes="App World Server Host Urls">
-    <option name="production">vietsman.github.io/appworld</option>
+    <option name="production">vietsman.github.io</option>
   </options>
   <options name="Deep Links" producttypes="Deep Links">
     <option name="usfpage" url="usfpage"><![CDATA[%%2usfpage/]]></option>
