@@ -173,16 +173,20 @@ def content_ref(app):
 # 4-col-grid-icon, promotion-banner, page-header, ...).
 
 def link_tab(segment):
-    return ('<link id=%s linktype="9" tabgroup=%s displayname=%s name=%s/>'
+    return ('<link id=%s linktype="9" displaystyle="20" tabgroup=%s displayname=%s name=%s/>'
             % (quoteattr("tab_" + segment["id"]), quoteattr(segment["id"]),
                quoteattr(segment["title"]), quoteattr(segment["id"])))
 
 
 def link_app(catalog, segment, app):
     kind = "music-track" if app["productType"] == 5 else "content-stack-item"
-    return ('<link id=%s listdisplaytype=%s name=%s displayname=%s subtitle=%s '
+    # displaystyle selects the carousel card class in sub_1787F0:
+    # 2 = AppCarouselCard, 3 = MusicCarouselCard, 4 = VideoCarouselCard,
+    # 20 = ListCarouselCard.  Any other value produces a null card.
+    card = {5: 3, 6: 4}.get(app["productType"], 2)
+    return ('<link id=%s displaystyle="%d" listdisplaytype=%s name=%s displayname=%s subtitle=%s '
             'url=%s icon=%s ratinglevel="%d" producttype="%d"/>'
-            % (quoteattr(app["id"]), quoteattr(kind),
+            % (quoteattr(app["id"]), card, quoteattr(kind),
                quoteattr(app["id"]), quoteattr(app["name"]),
                quoteattr(vendor_name(catalog, app["vendorId"])),
                quoteattr("contentpage/%s/" % app["id"]),
