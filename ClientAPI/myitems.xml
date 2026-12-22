@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <locker id="myitems" pagetype="myitems" name="My Apps" displayname="My Apps">
-  <content id="100001" type="app" rating="4.5">
+  <content id="100001" type="app" rating="4.5" purchaseid="1001" refunded="false" createddate="20260101000000" forsaledate="20260101000000">
     <name>Paper Notes</name>
     <shortdescription>Fast, plain-text notes with folders and search.</shortdescription>
     <description>Paper Notes keeps your notes as plain text files you own. Organize them in folders, search across everything instantly, and export a whole folder as a zip. Includes a dark writing theme and a distraction-free mode.</description>

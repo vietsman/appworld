@@ -263,7 +263,9 @@ def render_locker_page(page_id, pagetype, title, catalog):
     app = catalog["apps"][0]
     body = ['<locker id=%s pagetype=%s name=%s displayname=%s>'
             % (quoteattr(page_id), quoteattr(pagetype), quoteattr(title), quoteattr(title))]
-    body.append('  <content id=%s type="app" rating="%s">'
+    body.append('  <content id=%s type="app" rating="%s" purchaseid="1001" '
+                'refunded="false" createddate="20260101000000" '
+                'forsaledate="20260101000000">'
                 % (quoteattr(app["id"]), app["rating"]))
     body.append('    <name>%s</name>' % escape(app["name"]))
     body.append('    <shortdescription>%s</shortdescription>' % escape(app["shortDescription"]))
