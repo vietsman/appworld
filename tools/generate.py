@@ -194,9 +194,11 @@ def link_app(catalog, segment, app):
     # 2 = AppCarouselCard, 3 = MusicCarouselCard, 4 = VideoCarouselCard,
     # 20 = ListCarouselCard.  Any other value produces a null card.
     card = {5: 3, 6: 4}.get(app["productType"], 2)
-    return ('<link id=%s displaystyle="%d" listdisplaytype=%s name=%s displayname=%s subtitle=%s '
+    # listdisplaytype is parsed as an integer by the stock client; 6 selects
+    # the content-row path in the row-type selector (sub_10AFDC).
+    return ('<link id=%s displaystyle="%d" listdisplaytype="6" name=%s displayname=%s subtitle=%s '
             'url=%s icon=%s ratinglevel="%d" producttype="%d"/>'
-            % (quoteattr(app["id"]), card, quoteattr(kind),
+            % (quoteattr(app["id"]), card,
                quoteattr(app["id"]), quoteattr(app["name"]),
                quoteattr(vendor_name(catalog, app["vendorId"])),
                quoteattr("contentpage/%s/" % app["id"]),
