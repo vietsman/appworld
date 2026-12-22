@@ -432,12 +432,10 @@ def generate(out_dir, check=False):
         emit("ClientAPI/%s" % name, text)
         emit("ClientAPI/%s.xml" % name, text)
     home = render_usfpage(catalog, catalog["segments"][0])
-    # The client requests /ClientAPI/usfpage verbatim (no trailing slash).
-    # GitHub Pages redirects directory requests to a trailing slash, and the
-    # client does not follow redirects, so usfpage must be a regular file.
-    emit("ClientAPI/usfpage", home)
+    emit("ClientAPI/usfpage/index.html", home)
+    emit("ClientAPI/usfpage/index.xml", home)
     for segment in catalog["segments"]:
-        emit("ClientAPI/usfpage-%s.xml" % segment["id"], render_usfpage(catalog, segment))
+        emit("ClientAPI/usfpage/%s.xml" % segment["id"], render_usfpage(catalog, segment))
     for app in catalog["apps"]:
         emit("ClientAPI/contentpage/%s.xml" % app["id"], render_contentpage(catalog, app))
         write_png(os.path.join(out_dir, "images/icons/%s.png" % app["id"]),
