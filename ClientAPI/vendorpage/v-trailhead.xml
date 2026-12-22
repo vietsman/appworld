@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-trailhead" pagetype="vendorpage" name="Trailhead Maps">
+  <panel id="all" name="Trailhead Maps" type="grid">
+    <content id="100011" type="app" name="Trail Map" vendor="Trailhead Maps" icon="images/icons/100011.png" price="Free" rating="4.8"/>
+  </panel>
+</page>

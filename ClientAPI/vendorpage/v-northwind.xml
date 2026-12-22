@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-northwind" pagetype="vendorpage" name="Northwind Studio">
+  <panel id="all" name="Northwind Studio" type="grid">
+    <content id="100002" type="app" name="Sky Runner" vendor="Northwind Studio" icon="images/icons/100002.png" price="Free" rating="4.1"/>
+  </panel>
+</page>

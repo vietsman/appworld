@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="arcade" pagetype="categorypage" name="Arcade">
+  <panel id="all" name="Arcade" type="grid">
+    <content id="100002" type="app" name="Sky Runner" vendor="Northwind Studio" icon="images/icons/100002.png" price="Free" rating="4.1"/>
+  </panel>
+</page>

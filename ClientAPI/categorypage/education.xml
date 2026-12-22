@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="education" pagetype="categorypage" name="Education">
+  <panel id="all" name="Education" type="grid">
+    <content id="100009" type="app" name="Flash Cards" vendor="Chalkboard" icon="images/icons/100009.png" price="$0.99" rating="4.0"/>
+  </panel>
+</page>

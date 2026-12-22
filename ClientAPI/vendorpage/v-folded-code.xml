@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-folded-code" pagetype="vendorpage" name="Folded Code">
+  <panel id="all" name="Folded Code" type="grid">
+    <content id="100001" type="app" name="Paper Notes" vendor="Folded Code" icon="images/icons/100001.png" price="$2.99" rating="4.5"/>
+  </panel>
+</page>

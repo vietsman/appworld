@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-pixel-forge" pagetype="vendorpage" name="Pixel Forge">
+  <panel id="all" name="Pixel Forge" type="grid">
+    <content id="100004" type="app" name="Pixel Palette" vendor="Pixel Forge" icon="images/icons/100004.png" price="$1.49" rating="3.9"/>
+  </panel>
+</page>

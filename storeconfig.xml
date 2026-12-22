@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<storeconfig>
+  <options name="App World Server Host Urls" producttypes="App World Server Host Urls">
+    <option name="production">vietsman.github.io/appworld</option>
+  </options>
+  <options name="Deep Links" producttypes="Deep Links">
+    <option name="usfpage" url="usfpage"><![CDATA[%%2usfpage/]]></option>
+    <option name="contentpage" url="contentpage"><![CDATA[%%2contentpage/%%1/]]></option>
+    <option name="categorypage" url="categorypage"><![CDATA[%%2categorypage/%%1/]]></option>
+    <option name="vendorpage" url="vendorpage"><![CDATA[%%2vendorpage/%%1/]]></option>
+  </options>
+  <options name="Cache Times" producttypes="Cache">
+    <option name="response">2880</option>
+    <option name="images">7200</option>
+  </options>
+  <options name="Analytics Settings" producttypes="Analytics Settings">
+    <option name="ccl">false</option>
+    <option name="mixpanel">false</option>
+  </options>
+</storeconfig>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="navigation" pagetype="categorypage" name="Navigation">
+  <panel id="all" name="Navigation" type="grid">
+    <content id="100011" type="app" name="Trail Map" vendor="Trailhead Maps" icon="images/icons/100011.png" price="Free" rating="4.8"/>
+  </panel>
+</page>

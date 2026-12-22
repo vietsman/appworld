@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-kitchen-table" pagetype="vendorpage" name="Kitchen Table Software">
+  <panel id="all" name="Kitchen Table Software" type="grid">
+    <content id="100008" type="app" name="Recipe Box" vendor="Kitchen Table Software" icon="images/icons/100008.png" price="Free" rating="4.6"/>
+  </panel>
+</page>

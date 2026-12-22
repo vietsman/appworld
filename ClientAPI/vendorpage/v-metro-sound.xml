@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-metro-sound" pagetype="vendorpage" name="Metro Sound">
+  <panel id="all" name="Metro Sound" type="grid">
+    <content id="100005" type="media" name="Metro Tunes (Album)" vendor="Metro Sound" icon="images/icons/100005.png" price="$7.99" rating="4.2"/>
+    <content id="100010" type="media" name="Night Radio" vendor="Metro Sound" icon="images/icons/100010.png" price="$3.99" rating="4.3"/>
+  </panel>
+</page>

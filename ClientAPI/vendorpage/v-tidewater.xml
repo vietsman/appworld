@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-tidewater" pagetype="vendorpage" name="Tidewater Labs">
+  <panel id="all" name="Tidewater Labs" type="grid">
+    <content id="100003" type="app" name="Tide Clock" vendor="Tidewater Labs" icon="images/icons/100003.png" price="Free" rating="4.7"/>
+  </panel>
+</page>

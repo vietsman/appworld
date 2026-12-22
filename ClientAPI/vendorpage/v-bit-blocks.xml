@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-bit-blocks" pagetype="vendorpage" name="Bit Blocks">
+  <panel id="all" name="Bit Blocks" type="grid">
+    <content id="100012" type="app" name="Bit Blocks" vendor="Bit Blocks" icon="images/icons/100012.png" price="$1.99" rating="4.9"/>
+  </panel>
+</page>

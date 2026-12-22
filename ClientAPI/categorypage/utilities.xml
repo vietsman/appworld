@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="utilities" pagetype="categorypage" name="Utilities">
+  <panel id="all" name="Utilities" type="grid">
+    <content id="100003" type="app" name="Tide Clock" vendor="Tidewater Labs" icon="images/icons/100003.png" price="Free" rating="4.7"/>
+    <content id="100004" type="app" name="Pixel Palette" vendor="Pixel Forge" icon="images/icons/100004.png" price="$1.49" rating="3.9"/>
+  </panel>
+</page>

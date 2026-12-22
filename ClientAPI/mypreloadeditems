@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<locker id="preloaded" pagetype="mypreloadeditems" name="Preloaded" displayname="Preloaded">
+  <content id="100001" type="app" rating="4.5">
+    <name>Paper Notes</name>
+    <shortdescription>Fast, plain-text notes with folders and search.</shortdescription>
+    <description>Paper Notes keeps your notes as plain text files you own. Organize them in folders, search across everything instantly, and export a whole folder as a zip. Includes a dark writing theme and a distraction-free mode.</description>
+    <vendor><id>v-folded-code</id><name>Folded Code</name></vendor>
+  </content>
+</locker>

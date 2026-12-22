@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page id="v-reel-house" pagetype="vendorpage" name="Reel House">
+  <panel id="all" name="Reel House" type="grid">
+    <content id="100006" type="media" name="Short Reel (Movie)" vendor="Reel House" icon="images/icons/100006.png" price="$4.99" rating="3.8"/>
+  </panel>
+</page>

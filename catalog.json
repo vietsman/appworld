@@ -9,144 +9,357 @@
     "contact": "appworld@example.invalid"
   },
   "segments": [
-    { "id": "apps",  "title": "Apps",  "productType": 1, "channel": 0 },
-    { "id": "games", "title": "Games", "productType": 2, "channel": 0 },
-    { "id": "music", "title": "Music", "productType": 5, "channel": 0 },
-    { "id": "video", "title": "Video", "productType": 6, "channel": 0 }
+    {
+      "id": "apps",
+      "title": "Apps",
+      "productType": 1,
+      "channel": 0
+    },
+    {
+      "id": "games",
+      "title": "Games",
+      "productType": 2,
+      "channel": 0
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "productType": 5,
+      "channel": 0
+    },
+    {
+      "id": "video",
+      "title": "Video",
+      "productType": 6,
+      "channel": 0
+    }
   ],
   "categories": [
-    { "id": "productivity", "title": "Productivity", "productType": 1 },
-    { "id": "utilities",    "title": "Utilities",    "productType": 1 },
-    { "id": "finance",      "title": "Finance",      "productType": 1 },
-    { "id": "lifestyle",    "title": "Lifestyle",    "productType": 1 },
-    { "id": "education",    "title": "Education",    "productType": 1 },
-    { "id": "navigation",   "title": "Navigation",   "productType": 1 },
-    { "id": "arcade",       "title": "Arcade",       "productType": 2 },
-    { "id": "puzzle",       "title": "Puzzle",       "productType": 2 },
-    { "id": "albums",       "title": "Albums",       "productType": 5 },
-    { "id": "movies",       "title": "Movies",       "productType": 6 }
+    {
+      "id": "productivity",
+      "title": "Productivity",
+      "productType": 1
+    },
+    {
+      "id": "utilities",
+      "title": "Utilities",
+      "productType": 1
+    },
+    {
+      "id": "finance",
+      "title": "Finance",
+      "productType": 1
+    },
+    {
+      "id": "lifestyle",
+      "title": "Lifestyle",
+      "productType": 1
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "productType": 1
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "productType": 1
+    },
+    {
+      "id": "arcade",
+      "title": "Arcade",
+      "productType": 2
+    },
+    {
+      "id": "puzzle",
+      "title": "Puzzle",
+      "productType": 2
+    },
+    {
+      "id": "albums",
+      "title": "Albums",
+      "productType": 5
+    },
+    {
+      "id": "movies",
+      "title": "Movies",
+      "productType": 6
+    }
   ],
   "vendors": [
-    { "id": "v-folded-code",   "name": "Folded Code" },
-    { "id": "v-northwind",     "name": "Northwind Studio" },
-    { "id": "v-pixel-forge",   "name": "Pixel Forge" },
-    { "id": "v-tidewater",     "name": "Tidewater Labs" },
-    { "id": "v-metro-sound",   "name": "Metro Sound" },
-    { "id": "v-reel-house",    "name": "Reel House" },
-    { "id": "v-ledger-works",  "name": "Ledger Works" },
-    { "id": "v-kitchen-table", "name": "Kitchen Table Software" },
-    { "id": "v-chalkboard",    "name": "Chalkboard" },
-    { "id": "v-trailhead",     "name": "Trailhead Maps" },
-    { "id": "v-bit-blocks",    "name": "Bit Blocks" }
+    {
+      "id": "v-folded-code",
+      "name": "Folded Code"
+    },
+    {
+      "id": "v-northwind",
+      "name": "Northwind Studio"
+    },
+    {
+      "id": "v-pixel-forge",
+      "name": "Pixel Forge"
+    },
+    {
+      "id": "v-tidewater",
+      "name": "Tidewater Labs"
+    },
+    {
+      "id": "v-metro-sound",
+      "name": "Metro Sound"
+    },
+    {
+      "id": "v-reel-house",
+      "name": "Reel House"
+    },
+    {
+      "id": "v-ledger-works",
+      "name": "Ledger Works"
+    },
+    {
+      "id": "v-kitchen-table",
+      "name": "Kitchen Table Software"
+    },
+    {
+      "id": "v-chalkboard",
+      "name": "Chalkboard"
+    },
+    {
+      "id": "v-trailhead",
+      "name": "Trailhead Maps"
+    },
+    {
+      "id": "v-bit-blocks",
+      "name": "Bit Blocks"
+    }
   ],
   "apps": [
     {
-      "id": "100001", "name": "Paper Notes", "vendorId": "v-folded-code",
-      "category": "productivity", "productType": 1, "channel": 0,
-      "version": "1.2.0", "releaseDate": "2026-11-02", "rating": 4.5, "reviewCount": 128,
-      "price": "$2.99", "size": 1834500, "featured": true,
+      "id": "100001",
+      "name": "Paper Notes",
+      "vendorId": "v-folded-code",
+      "category": "productivity",
+      "productType": 1,
+      "channel": 0,
+      "version": "1.2.0",
+      "releaseDate": "2026-11-02",
+      "rating": 4.5,
+      "reviewCount": 128,
+      "price": "$2.99",
+      "size": 1834500,
+      "featured": true,
       "shortDescription": "Fast, plain-text notes with folders and search.",
       "description": "Paper Notes keeps your notes as plain text files you own. Organize them in folders, search across everything instantly, and export a whole folder as a zip. Includes a dark writing theme and a distraction-free mode.",
-      "screenshots": 2
+      "screenshots": 2,
+      "vendor": "Folded Code"
     },
     {
-      "id": "100002", "name": "Sky Runner", "vendorId": "v-northwind",
-      "category": "arcade", "productType": 2, "channel": 0,
-      "version": "3.0.1", "releaseDate": "2026-10-14", "rating": 4.1, "reviewCount": 902,
-      "price": "Free", "size": 12408800, "featured": true,
+      "id": "100002",
+      "name": "Sky Runner",
+      "vendorId": "v-northwind",
+      "category": "arcade",
+      "productType": 2,
+      "channel": 0,
+      "version": "3.0.1",
+      "releaseDate": "2026-10-14",
+      "rating": 4.1,
+      "reviewCount": 902,
+      "price": "Free",
+      "size": 12408800,
+      "featured": true,
       "shortDescription": "Endless runner across floating rooftops.",
       "description": "Jump, slide and wall-run across a city in the clouds. Procedural rooftops, three difficulty tiers, and a daily challenge. Works offline; high scores are kept locally.",
-      "screenshots": 3
+      "screenshots": 3,
+      "vendor": "Northwind Studio"
     },
     {
-      "id": "100003", "name": "Tide Clock", "vendorId": "v-tidewater",
-      "category": "utilities", "productType": 1, "channel": 0,
-      "version": "0.9.4", "releaseDate": "2026-12-05", "rating": 4.7, "reviewCount": 41,
-      "price": "Free", "size": 720400, "featured": false,
+      "id": "100003",
+      "name": "Tide Clock",
+      "vendorId": "v-tidewater",
+      "category": "utilities",
+      "productType": 1,
+      "channel": 0,
+      "version": "0.9.4",
+      "releaseDate": "2026-12-05",
+      "rating": 4.7,
+      "reviewCount": 41,
+      "price": "Free",
+      "size": 720400,
+      "featured": false,
       "shortDescription": "Tides, sunrise and moon phase at a glance.",
       "description": "A single screen that shows high and low tides, sunrise, sunset and the current moon phase for a list of saved harbors. Data is bundled for offline use.",
-      "screenshots": 1
+      "screenshots": 1,
+      "vendor": "Tidewater Labs"
     },
     {
-      "id": "100004", "name": "Pixel Palette", "vendorId": "v-pixel-forge",
-      "category": "utilities", "productType": 1, "channel": 0,
-      "version": "2.1.0", "releaseDate": "2026-09-30", "rating": 3.9, "reviewCount": 77,
-      "price": "$1.49", "size": 2112400, "featured": false,
+      "id": "100004",
+      "name": "Pixel Palette",
+      "vendorId": "v-pixel-forge",
+      "category": "utilities",
+      "productType": 1,
+      "channel": 0,
+      "version": "2.1.0",
+      "releaseDate": "2026-09-30",
+      "rating": 3.9,
+      "reviewCount": 77,
+      "price": "$1.49",
+      "size": 2112400,
+      "featured": false,
       "shortDescription": "Palette generator and color picker.",
       "description": "Build palettes from photos or from scratch, check contrast pairs, and export as CSS, JSON or PNG swatches. Includes a pocket color wheel.",
-      "screenshots": 2
+      "screenshots": 2,
+      "vendor": "Pixel Forge"
     },
     {
-      "id": "100005", "name": "Metro Tunes (Album)", "vendorId": "v-metro-sound",
-      "category": "albums", "productType": 5, "channel": 0,
-      "version": "1.0.0", "releaseDate": "2026-08-19", "rating": 4.2, "reviewCount": 12,
-      "price": "$7.99", "size": 68422000, "featured": false,
+      "id": "100005",
+      "name": "Metro Tunes (Album)",
+      "vendorId": "v-metro-sound",
+      "category": "albums",
+      "productType": 5,
+      "channel": 0,
+      "version": "1.0.0",
+      "releaseDate": "2026-08-19",
+      "rating": 4.2,
+      "reviewCount": 12,
+      "price": "$7.99",
+      "size": 68422000,
+      "featured": false,
       "shortDescription": "Sample album placeholder for the music segment.",
       "description": "Generic music placeholder: twelve tracks of sample audio metadata. The media pipeline is a placeholder in this revival build.",
-      "screenshots": 1
+      "screenshots": 1,
+      "vendor": "Metro Sound"
     },
     {
-      "id": "100006", "name": "Short Reel (Movie)", "vendorId": "v-reel-house",
-      "category": "movies", "productType": 6, "channel": 0,
-      "version": "1.0.0", "releaseDate": "2026-07-08", "rating": 3.8, "reviewCount": 9,
-      "price": "$4.99", "size": 512000000, "featured": false,
+      "id": "100006",
+      "name": "Short Reel (Movie)",
+      "vendorId": "v-reel-house",
+      "category": "movies",
+      "productType": 6,
+      "channel": 0,
+      "version": "1.0.0",
+      "releaseDate": "2026-07-08",
+      "rating": 3.8,
+      "reviewCount": 9,
+      "price": "$4.99",
+      "size": 512000000,
+      "featured": false,
       "shortDescription": "Sample movie placeholder for the video segment.",
       "description": "Generic video placeholder: a short film entry with metadata only. The media pipeline is a placeholder in this revival build.",
-      "screenshots": 1
+      "screenshots": 1,
+      "vendor": "Reel House"
     },
     {
-      "id": "100007", "name": "Ledger Lite", "vendorId": "v-ledger-works",
-      "category": "finance", "productType": 1, "channel": 0,
-      "version": "4.4.2", "releaseDate": "2026-06-21", "rating": 4.4, "reviewCount": 214,
-      "price": "$5.99", "size": 3021800, "featured": true,
+      "id": "100007",
+      "name": "Ledger Lite",
+      "vendorId": "v-ledger-works",
+      "category": "finance",
+      "productType": 1,
+      "channel": 0,
+      "version": "4.4.2",
+      "releaseDate": "2026-06-21",
+      "rating": 4.4,
+      "reviewCount": 214,
+      "price": "$5.99",
+      "size": 3021800,
+      "featured": true,
       "shortDescription": "Double-entry bookkeeping for households.",
       "description": "Track accounts, split transactions, and reconcile statements. Reports include monthly cash flow and category breakdowns. Data stays on the device in an SQLite file.",
-      "screenshots": 2
+      "screenshots": 2,
+      "vendor": "Ledger Works"
     },
     {
-      "id": "100008", "name": "Recipe Box", "vendorId": "v-kitchen-table",
-      "category": "lifestyle", "productType": 1, "channel": 0,
-      "version": "1.8.3", "releaseDate": "2026-11-27", "rating": 4.6, "reviewCount": 156,
-      "price": "Free", "size": 1558200, "featured": false,
+      "id": "100008",
+      "name": "Recipe Box",
+      "vendorId": "v-kitchen-table",
+      "category": "lifestyle",
+      "productType": 1,
+      "channel": 0,
+      "version": "1.8.3",
+      "releaseDate": "2026-11-27",
+      "rating": 4.6,
+      "reviewCount": 156,
+      "price": "Free",
+      "size": 1558200,
+      "featured": false,
       "shortDescription": "Collect, scale and cook recipes.",
       "description": "Import recipes as text, scale servings, and keep a shopping list. Cooking mode keeps the screen awake with large step text.",
-      "screenshots": 2
+      "screenshots": 2,
+      "vendor": "Kitchen Table Software"
     },
     {
-      "id": "100009", "name": "Flash Cards", "vendorId": "v-chalkboard",
-      "category": "education", "productType": 1, "channel": 0,
-      "version": "2.0.0", "releaseDate": "2026-05-15", "rating": 4.0, "reviewCount": 63,
-      "price": "$0.99", "size": 940600, "featured": false,
+      "id": "100009",
+      "name": "Flash Cards",
+      "vendorId": "v-chalkboard",
+      "category": "education",
+      "productType": 1,
+      "channel": 0,
+      "version": "2.0.0",
+      "releaseDate": "2026-05-15",
+      "rating": 4.0,
+      "reviewCount": 63,
+      "price": "$0.99",
+      "size": 940600,
+      "featured": false,
       "shortDescription": "Spaced-repetition flash cards.",
       "description": "Create decks, review with a simple SM-2 scheduler, and track streaks. Decks can be shared as JSON files.",
-      "screenshots": 1
+      "screenshots": 1,
+      "vendor": "Chalkboard"
     },
     {
-      "id": "100010", "name": "Night Radio", "vendorId": "v-metro-sound",
-      "category": "albums", "productType": 5, "channel": 0,
-      "version": "1.0.0", "releaseDate": "2026-04-02", "rating": 4.3, "reviewCount": 5,
-      "price": "$3.99", "size": 42011000, "featured": false,
+      "id": "100010",
+      "name": "Night Radio",
+      "vendorId": "v-metro-sound",
+      "category": "albums",
+      "productType": 5,
+      "channel": 0,
+      "version": "1.0.0",
+      "releaseDate": "2026-04-02",
+      "rating": 4.3,
+      "reviewCount": 5,
+      "price": "$3.99",
+      "size": 42011000,
+      "featured": false,
       "shortDescription": "Sample single placeholder for the music segment.",
       "description": "Generic music placeholder with one track. The media pipeline is a placeholder in this revival build.",
-      "screenshots": 1
+      "screenshots": 1,
+      "vendor": "Metro Sound"
     },
     {
-      "id": "100011", "name": "Trail Map", "vendorId": "v-trailhead",
-      "category": "navigation", "productType": 1, "channel": 0,
-      "version": "0.4.0", "releaseDate": "2026-12-18", "rating": 4.8, "reviewCount": 31,
-      "price": "Free", "size": 4820900, "featured": false,
+      "id": "100011",
+      "name": "Trail Map",
+      "vendorId": "v-trailhead",
+      "category": "navigation",
+      "productType": 1,
+      "channel": 0,
+      "version": "0.4.0",
+      "releaseDate": "2026-12-18",
+      "rating": 4.8,
+      "reviewCount": 31,
+      "price": "Free",
+      "size": 4820900,
+      "featured": false,
       "shortDescription": "Offline topo maps and trail logs.",
       "description": "Download map tiles once and use them offline. Record a track, add waypoints, and export GPX. Best with the built-in GPS.",
-      "screenshots": 2
+      "screenshots": 2,
+      "vendor": "Trailhead Maps"
     },
     {
-      "id": "100012", "name": "Bit Blocks", "vendorId": "v-bit-blocks",
-      "category": "puzzle", "productType": 2, "channel": 0,
-      "version": "1.1.1", "releaseDate": "2026-03-11", "rating": 4.9, "reviewCount": 480,
-      "price": "$1.99", "size": 3320700, "featured": false,
+      "id": "100012",
+      "name": "Bit Blocks",
+      "vendorId": "v-bit-blocks",
+      "category": "puzzle",
+      "productType": 2,
+      "channel": 0,
+      "version": "1.1.1",
+      "releaseDate": "2026-03-11",
+      "rating": 4.9,
+      "reviewCount": 480,
+      "price": "$1.99",
+      "size": 3320700,
+      "featured": false,
       "shortDescription": "Falling-block puzzle with a twist.",
       "description": "Classic block stacking with a rotation bank: store a piece for later. Includes marathon, sprint and zen modes.",
-      "screenshots": 3
+      "screenshots": 3,
+      "vendor": "Bit Blocks"
     }
   ]
 }
