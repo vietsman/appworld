@@ -209,6 +209,13 @@ def link_app(catalog, segment, app):
 def render_usfpage(catalog, segment):
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
+    featured = [a for a in catalog["apps"]][:4]
+    if featured:
+        body.append('  <panel id="featured" type="1" displayname="Featured" maxrows="1" maxcolumns="1">')
+        for app in featured:
+            seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
+            body.append("    " + link_app(catalog, seg, app))
+        body.append("  </panel>")
     body.append('  <panel id="tabs-actions" type="7" displayname="Tabs">')
     for seg in catalog["segments"]:
         body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" displaystyle="20" url=%s/>'
