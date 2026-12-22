@@ -164,21 +164,65 @@ def content_ref(app):
                app["rating"]))
 
 
+# --- storefront page vocabulary (reverse engineered from libAppWorldStoreFront) ---
+# <page> is the response root.  A type-9 panel builds the segment bar from its
+# <link> children: linktype 9 is a tab (tabgroup names it), linktype 8 ends the
+# tab list, and following links are grouped into each tab by their groupby
+# attribute.  listdisplaytype selects the row QML (content-stack-item,
+# 4-col-grid-icon, music-track, ...).
+
+def link_tab(segment):
+    return ('<link id=%s linktype="9" tabgroup=%s displayname=%s name=%s/>'
+            % (quoteattr("tab_" + segment["id"]), quoteattr(segment["id"]),
+               quoteattr(segment["title"]), quoteattr(segment["id"])))
+
+
+def link_app(catalog, segment, app):
+    kind = "music-track" if app["productType"] == 5 else "content-stack-item"
+    return ('<link id=%s groupby=%s listdisplaytype=%s name=%s displayname=%s subtitle=%s '
+            'url=%s icon=%s ratinglevel="%d" producttype="%d"/>'
+            % (quoteattr(app["id"]), quoteattr(segment["id"]), quoteattr(kind),
+               quoteattr(app["id"]), quoteattr(app["name"]),
+               quoteattr(vendor_name(catalog, app["vendorId"])),
+               quoteattr("contentpage/%s/" % app["id"]),
+               quoteattr("images/icons/%s.png" % app["id"]),
+               int(float(app["rating"])), app["productType"]))
+
+
 def render_usfpage(catalog, segment):
-    apps = [a for a in catalog["apps"] if a["productType"] == segment["productType"]]
-    featured = [a for a in apps if a.get("featured")]
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
-    if featured:
-        body.append('  <panel id="featured" name="Featured" type="carousel">')
-        for app in featured:
-            body.append("    " + content_ref(app))
-        body.append("  </panel>")
-    body.append('  <panel id="all" name="%s" type="grid">' % escape(segment["title"]))
-    for app in apps:
-        body.append("    " + content_ref(app))
+    body.append('  <panel id="main" type="9" displayname=%s maxrows="100" maxcolumns="1">'
+                % quoteattr(segment["title"]))
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab(seg))
+    body.append('    <link id="tab_separator" linktype="8"/>')
+    for seg in catalog["segments"]:
+        for app in catalog["apps"]:
+            if app["productType"] == seg["productType"]:
+                body.append("    " + link_app(catalog, seg, app))
     body.append("  </panel>")
     body.append("</page>")
+    return xml_doc("\n".join(body))
+
+
+def render_availablestores(catalog):
+    body = ['<page id="stores" pagetype="availablestores" name=%s displayname=%s>'
+            % (quoteattr(catalog["store"]["name"]), quoteattr(catalog["store"]["name"]))]
+    body.append('  <panel id="stores" type="1" displayname="Stores" maxrows="10" maxcolumns="1">')
+    body.append('    <link id="default" name=%s displayname=%s url=%s/>'
+                % (quoteattr(catalog["store"]["name"]), quoteattr(catalog["store"]["name"]),
+                   quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/usfpage/")))
+    body.append("  </panel>")
+    body.append("</page>")
+    return xml_doc("\n".join(body))
+
+
+def render_mypreloadeditems(catalog):
+    body = ['<page id="preloaded" pagetype="mypreloadeditems" name="Preloaded">',
+            '  <panel id="all" type="1" displayname="Preloaded" maxrows="100" maxcolumns="1">',
+            "  </panel>",
+            "</page>"]
     return xml_doc("\n".join(body))
 
 
@@ -322,9 +366,18 @@ def generate(out_dir, check=False):
     emit("catalog.json", json.dumps(catalog, indent=2) + "\n")
     emit("storeconfig.xml", render_storeconfig(catalog))
     emit("index.html", render_index(catalog))
-    emit("ClientAPI/availablestores.xml",
-         xml_doc('<page id="stores" pagetype="availablestores"><store id="default" name=%s url=%s/></page>'
-                 % (quoteattr(catalog["store"]["name"]), quoteattr(catalog["store"]["baseUrl"].rstrip("/")))))
+    # The client requests these paths verbatim (no extension), so serve them
+    # both extensionless and as .xml, and give usfpage/ a directory index whose
+    # body is XML (GitHub Pages serves index.html for directory requests).
+    stores = render_availablestores(catalog)
+    emit("ClientAPI/availablestores", stores)
+    emit("ClientAPI/availablestores.xml", stores)
+    preloads = render_mypreloadeditems(catalog)
+    emit("ClientAPI/mypreloadeditems", preloads)
+    emit("ClientAPI/mypreloadeditems.xml", preloads)
+    home = render_usfpage(catalog, catalog["segments"][0])
+    emit("ClientAPI/usfpage/index.html", home)
+    emit("ClientAPI/usfpage/index.xml", home)
     for segment in catalog["segments"]:
         emit("ClientAPI/usfpage/%s.xml" % segment["id"], render_usfpage(catalog, segment))
     for app in catalog["apps"]:
