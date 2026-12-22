@@ -211,10 +211,10 @@ def render_usfpage(catalog, segment):
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
     body.append('  <panel id="tabs-actions" type="7" displayname="Tabs">')
     for seg in catalog["segments"]:
-        body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" url=%s/>'
+        body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" displaystyle="20" url=%s/>'
                     % (quoteattr("tab_" + seg["id"]), quoteattr(seg["id"]),
                        quoteattr(seg["title"]), quoteattr(seg["title"]),
-                       quoteattr("usfpage/")))
+                       quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/usfpage/")))
     body.append("  </panel>")
     body.append('  <panel id="tabs-dropdown" type="25" displayname="Tabs">')
     for seg in catalog["segments"]:
