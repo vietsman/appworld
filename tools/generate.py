@@ -342,7 +342,8 @@ def render_categorypage(catalog, cat):
             % (quoteattr(cat["id"]), quoteattr(cat["title"]))]
     body.append('  <panel id="all" name=%s type="grid">' % quoteattr(cat["title"]))
     for app in apps:
-        body.append("    " + content_ref(app))
+        seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
+        body.append("    " + link_app(catalog, seg, app))
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
@@ -354,7 +355,8 @@ def render_vendorpage(catalog, vendor):
             % (quoteattr(vendor["id"]), quoteattr(vendor["name"]))]
     body.append('  <panel id="all" name=%s type="grid">' % quoteattr(vendor["name"]))
     for app in apps:
-        body.append("    " + content_ref(app))
+        seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
+        body.append("    " + link_app(catalog, seg, app))
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))

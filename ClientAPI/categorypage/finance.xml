@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="finance" pagetype="categorypage" name="Finance">
   <panel id="all" name="Finance" type="grid">
-    <content id="100007" type="app" name="Ledger Lite" vendor="Ledger Works" icon="images/icons/100007.png" price="$5.99" rating="4.4"/>
+    <link id="100007" displaystyle="2" listdisplaytype="6" name="100007" displayname="Ledger Lite" subtitle="Ledger Works" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100007/" icon="images/icons/100007.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>
