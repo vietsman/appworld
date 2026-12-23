@@ -453,7 +453,11 @@ def generate(out_dir, check=False):
     for segment in catalog["segments"]:
         emit("ClientAPI/usfpage/%s.xml" % segment["id"], render_usfpage(catalog, segment))
     for app in catalog["apps"]:
-        emit("ClientAPI/contentpage/%s.xml" % app["id"], render_contentpage(catalog, app))
+        page = render_contentpage(catalog, app)
+        emit("ClientAPI/contentpage/%s.xml" % app["id"], page)
+        # the client requests contentpage/<id>/ (trailing slash), so serve a
+        # directory index whose body is the XML
+        emit("ClientAPI/contentpage/%s/index.html" % app["id"], page)
         write_png(os.path.join(out_dir, "images/icons/%s.png" % app["id"]),
                   ICON_SIZE, ICON_SIZE, icon_rows(catalog["apps"].index(app)))
         for n in range(1, app["screenshots"] + 1):
