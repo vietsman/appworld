@@ -211,11 +211,12 @@ def render_usfpage(catalog, segment):
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
     featured = [a for a in catalog["apps"]][:4]
     if featured:
-        body.append('  <panel id="featured" type="1" displayname="Featured" maxrows="1" maxcolumns="1">')
-        for app in featured:
-            seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
-            body.append("    " + link_app(catalog, seg, app))
-        body.append("  </panel>")
+        for fname in ("apps", "Apps", "games", "Featured"):
+            body.append('  <panel id="featured_%s" type="1" displayname="%s" maxrows="1" maxcolumns="1">' % (fname, fname))
+            for app in featured:
+                seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
+                body.append("    " + link_app(catalog, seg, app))
+            body.append("  </panel>")
     body.append('  <panel id="zz22" type="22" displayname="ZZ22">')
     body.append("    " + link_app(catalog, catalog["segments"][0], catalog["apps"][0]))
     body.append("  </panel>")
