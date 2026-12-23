@@ -173,7 +173,7 @@ def content_ref(app):
 # 4-col-grid-icon, promotion-banner, page-header, ...).
 
 def link_tab(segment):
-    return ('<link id=%s linktype="0" displaystyle="20" tabgroup=%s displayname=%s name=%s/>'
+    return ('<link id=%s linktype="9" displaystyle="20" tabgroup=%s displayname=%s name=%s/>'
             % (quoteattr("tab_" + segment["id"]), quoteattr(segment["id"]),
                quoteattr(segment["title"]), quoteattr(segment["id"])))
 
