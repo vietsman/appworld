@@ -210,7 +210,7 @@ def render_usfpage(catalog, segment):
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
     featured = [a for a in catalog["apps"]][:4]
-    if False and featured:  # EXPERIMENT: featured panel removed
+    if featured:
         body.append('  <panel id="featured" type="1" displayname="Featured" maxrows="1" maxcolumns="1">')
         for app in featured:
             seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
@@ -234,11 +234,10 @@ def render_usfpage(catalog, segment):
             if app["productType"] == seg["productType"]:
                 body.append("    " + link_app(catalog, seg, app))
         body.append("  </panel>")
-    # EXPERIMENT (carousel proof): type-9 panel omitted
-    # body.append('  <panel id="tabs" type="9" displayname="Tabs">')
-    # for seg in catalog["segments"]:
-    #     body.append("    " + link_tab(seg))
-    # body.append("  </panel>")
+    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab(seg))
+    body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
 
@@ -303,7 +302,7 @@ def render_contentpage(catalog, app):
         package_attr = " package=%s" % quoteattr("packages/%s.bar" % app["id"])
     body.append('  <content id=%s type=%s name=%s vendor=%s vendorid=%s category=%s '
                 'producttype="%d" version=%s releasedate=%s rating="%s" reviewcount="%d" '
-                'price=%s size="%d" icon=%s'
+                'price=%s size="%d" icon=%s>'
                 % (quoteattr(app["id"]),
                    quoteattr("media" if app["productType"] in (5, 6) else "app"),
                    quoteattr(app["name"]), quoteattr(vendor), quoteattr(app["vendorId"]),
@@ -315,8 +314,7 @@ def render_contentpage(catalog, app):
     body.append("    <description>%s</description>" % escape(app["description"]))
     body.append("    <images>")
     for n in range(1, app["screenshots"] + 1):
-        body.append('      <image src=%s imagetype="1" width="720" height="720"/>'
-                    % quoteattr("images/screenshots/%s-%d.png" % (app["id"], n)))
+        body.append('      <image src=%s/>' % quoteattr("images/screenshots/%s-%d.png" % (app["id"], n)))
     body.append("    </images>")
     body.append("  </content>")
     body.append("</page>")
