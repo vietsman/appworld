@@ -265,6 +265,12 @@ def render_myitems(catalog):
     return render_locker_page("myitems", "myitems", "My Apps", catalog)
 
 
+def render_empty_locker(page_id, pagetype, title):
+    return xml_doc('<locker id=%s pagetype=%s name=%s displayname=%s>\n</locker>'
+                   % (quoteattr(page_id), quoteattr(pagetype),
+                      quoteattr(title), quoteattr(title)))
+
+
 def render_purchasehistory(catalog):
     return render_locker_page("history", "mypurchasehistory", "Purchase History", catalog)
 
@@ -442,7 +448,10 @@ def generate(out_dir, check=False):
     preloads = render_mypreloadeditems(catalog)
     emit("ClientAPI/mypreloadeditems", preloads)
     emit("ClientAPI/mypreloadeditems.xml", preloads)
-    for name, text in (("myitems", render_myitems(catalog)),
+    for name, text in (("mymusicitems", render_empty_locker("music", "mymusicitems", "My Music")),
+                       ("myvideoitems", render_empty_locker("video", "myvideoitems", "My Video")),
+                       ("myvideorentalitems", render_empty_locker("rentals", "myvideorentalitems", "My Rentals")),
+                       ("myitems", render_myitems(catalog)),
                        ("mypurchasehistory", render_purchasehistory(catalog)),
                        ("mysubscriptions", render_subscriptions(catalog))):
         emit("ClientAPI/%s" % name, text)
