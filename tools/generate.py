@@ -216,6 +216,12 @@ def render_usfpage(catalog, segment):
             seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
             body.append("    " + link_app(catalog, seg, app))
         body.append("  </panel>")
+    body.append('  <panel id="zz22" type="22" displayname="ZZ22">')
+    body.append("    " + link_app(catalog, catalog["segments"][0], catalog["apps"][0]))
+    body.append("  </panel>")
+    body.append('  <panel id="zz88" type="88" displayname="ZZ88">')
+    body.append("    " + link_app(catalog, catalog["segments"][0], catalog["apps"][0]))
+    body.append("  </panel>")
     body.append('  <panel id="tabs-actions" type="7" displayname="Tabs">')
     for seg in catalog["segments"]:
         body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" displaystyle="20" url=%s/>'
