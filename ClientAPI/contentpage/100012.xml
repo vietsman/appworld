@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="100012" pagetype="contentpage" name="Bit Blocks">
-  <content id="100012" type="app" name="Bit Blocks" vendor="Bit Blocks" vendorid="v-bit-blocks" category="puzzle" producttype="2" version="1.1.1" releasedate="2026-03-11" rating="4.9" reviewcount="480" price="$1.99" size="3320700" icon="images/icons/100012.png">
+  <content id="100012" type="app" name="Bit Blocks" vendor="Bit Blocks" vendorid="v-bit-blocks" category="puzzle" producttype="2" version="1.1.1" releasedate="2026-03-11" rating="4.9" reviewcount="480" price="$1.99" size="3320700" icon="images/icons/100012.png">>
     <shortdescription>Falling-block puzzle with a twist.</shortdescription>
     <description>Classic block stacking with a rotation bank: store a piece for later. Includes marathon, sprint and zen modes.</description>
     <images>
-      <image src="images/screenshots/100012-1.png" imagetype="1" width="720" height="720"/>
-      <image src="images/screenshots/100012-2.png" imagetype="1" width="720" height="720"/>
-      <image src="images/screenshots/100012-3.png" imagetype="1" width="720" height="720"/>
+      <image src="images/screenshots/100012-1.png"/>
+      <image src="images/screenshots/100012-2.png"/>
+      <image src="images/screenshots/100012-3.png"/>
     </images>
   </content>
 </page>
