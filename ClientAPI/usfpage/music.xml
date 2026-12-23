@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="music" pagetype="usfpage" name="Music" usepagination="false">
   <panel id="featured" type="1" displayname="Featured" maxrows="1" maxcolumns="1">
-    <link id="100001" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1"/>
-    <link id="100002" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2"/>
-    <link id="100003" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1"/>
-    <link id="100004" displaystyle="2" listdisplaytype="6" name="100004" displayname="Pixel Palette" subtitle="Pixel Forge" url="contentpage/100004/" icon="images/icons/100004.png" ratinglevel="3" producttype="1"/>
+    <link id="100001" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1"/>
+    <link id="100002" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2"/>
+    <link id="100003" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1"/>
+    <link id="100004" displaystyle="2" listdisplaytype="6" name="100004" displayname="Pixel Palette" subtitle="Pixel Forge" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100004/" icon="images/icons/100004.png" ratinglevel="3" producttype="1"/>
   </panel>
   <panel id="tabs-actions" type="7" displayname="Tabs">
     <link id="tab_apps" name="apps" displayname="Apps" subtitle="Apps" linktype="0" displaystyle="20" url="https://vietsman.github.io/appworld/ClientAPI/usfpage/"/>
@@ -19,24 +19,24 @@
     <link id="dd_video" linktype="9" displaystyle="20" tabgroup="video" displayname="Video" subtitle="Video" name="video"/>
   </panel>
   <panel id="content_apps" groupby="apps" maxrows="100" maxcolumns="1">
-    <link id="100001" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1"/>
-    <link id="100003" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1"/>
-    <link id="100004" displaystyle="2" listdisplaytype="6" name="100004" displayname="Pixel Palette" subtitle="Pixel Forge" url="contentpage/100004/" icon="images/icons/100004.png" ratinglevel="3" producttype="1"/>
-    <link id="100007" displaystyle="2" listdisplaytype="6" name="100007" displayname="Ledger Lite" subtitle="Ledger Works" url="contentpage/100007/" icon="images/icons/100007.png" ratinglevel="4" producttype="1"/>
-    <link id="100008" displaystyle="2" listdisplaytype="6" name="100008" displayname="Recipe Box" subtitle="Kitchen Table Software" url="contentpage/100008/" icon="images/icons/100008.png" ratinglevel="4" producttype="1"/>
-    <link id="100009" displaystyle="2" listdisplaytype="6" name="100009" displayname="Flash Cards" subtitle="Chalkboard" url="contentpage/100009/" icon="images/icons/100009.png" ratinglevel="4" producttype="1"/>
-    <link id="100011" displaystyle="2" listdisplaytype="6" name="100011" displayname="Trail Map" subtitle="Trailhead Maps" url="contentpage/100011/" icon="images/icons/100011.png" ratinglevel="4" producttype="1"/>
+    <link id="100001" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1"/>
+    <link id="100003" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1"/>
+    <link id="100004" displaystyle="2" listdisplaytype="6" name="100004" displayname="Pixel Palette" subtitle="Pixel Forge" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100004/" icon="images/icons/100004.png" ratinglevel="3" producttype="1"/>
+    <link id="100007" displaystyle="2" listdisplaytype="6" name="100007" displayname="Ledger Lite" subtitle="Ledger Works" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100007/" icon="images/icons/100007.png" ratinglevel="4" producttype="1"/>
+    <link id="100008" displaystyle="2" listdisplaytype="6" name="100008" displayname="Recipe Box" subtitle="Kitchen Table Software" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100008/" icon="images/icons/100008.png" ratinglevel="4" producttype="1"/>
+    <link id="100009" displaystyle="2" listdisplaytype="6" name="100009" displayname="Flash Cards" subtitle="Chalkboard" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100009/" icon="images/icons/100009.png" ratinglevel="4" producttype="1"/>
+    <link id="100011" displaystyle="2" listdisplaytype="6" name="100011" displayname="Trail Map" subtitle="Trailhead Maps" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100011/" icon="images/icons/100011.png" ratinglevel="4" producttype="1"/>
   </panel>
   <panel id="content_games" groupby="games" maxrows="100" maxcolumns="1">
-    <link id="100002" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2"/>
-    <link id="100012" displaystyle="2" listdisplaytype="6" name="100012" displayname="Bit Blocks" subtitle="Bit Blocks" url="contentpage/100012/" icon="images/icons/100012.png" ratinglevel="4" producttype="2"/>
+    <link id="100002" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2"/>
+    <link id="100012" displaystyle="2" listdisplaytype="6" name="100012" displayname="Bit Blocks" subtitle="Bit Blocks" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100012/" icon="images/icons/100012.png" ratinglevel="4" producttype="2"/>
   </panel>
   <panel id="content_music" groupby="music" maxrows="100" maxcolumns="1">
-    <link id="100005" displaystyle="3" listdisplaytype="6" name="100005" displayname="Metro Tunes (Album)" subtitle="Metro Sound" url="contentpage/100005/" icon="images/icons/100005.png" ratinglevel="4" producttype="5"/>
-    <link id="100010" displaystyle="3" listdisplaytype="6" name="100010" displayname="Night Radio" subtitle="Metro Sound" url="contentpage/100010/" icon="images/icons/100010.png" ratinglevel="4" producttype="5"/>
+    <link id="100005" displaystyle="3" listdisplaytype="6" name="100005" displayname="Metro Tunes (Album)" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100005/" icon="images/icons/100005.png" ratinglevel="4" producttype="5"/>
+    <link id="100010" displaystyle="3" listdisplaytype="6" name="100010" displayname="Night Radio" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100010/" icon="images/icons/100010.png" ratinglevel="4" producttype="5"/>
   </panel>
   <panel id="content_video" groupby="video" maxrows="100" maxcolumns="1">
-    <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
+    <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
   <panel id="tabs" type="9" displayname="Tabs">
     <link id="tab_apps" linktype="9" displaystyle="20" tabgroup="apps" displayname="Apps" name="apps"/>

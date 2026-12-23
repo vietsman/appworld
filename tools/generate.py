@@ -201,7 +201,7 @@ def link_app(catalog, segment, app):
             % (quoteattr(app["id"]), card,
                quoteattr(app["id"]), quoteattr(app["name"]),
                quoteattr(vendor_name(catalog, app["vendorId"])),
-               quoteattr("contentpage/%s/" % app["id"]),
+               quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/contentpage/%s/" % app["id"]),
                quoteattr("images/icons/%s.png" % app["id"]),
                int(float(app["rating"])), app["productType"]))
 
