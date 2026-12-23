@@ -234,10 +234,11 @@ def render_usfpage(catalog, segment):
             if app["productType"] == seg["productType"]:
                 body.append("    " + link_app(catalog, seg, app))
         body.append("  </panel>")
-    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
-    for seg in catalog["segments"]:
-        body.append("    " + link_tab(seg))
-    body.append("  </panel>")
+    # EXPERIMENT (carousel proof): type-9 panel omitted
+    # body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    # for seg in catalog["segments"]:
+    #     body.append("    " + link_tab(seg))
+    # body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
 
