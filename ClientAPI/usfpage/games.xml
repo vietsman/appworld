@@ -38,10 +38,23 @@
   <panel id="content_video" groupby="video" maxrows="100" maxcolumns="1">
     <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
+  <panel id="content_categories" groupby="categories" maxrows="100" maxcolumns="1">
+    <link id="cat_productivity" displaystyle="20" listdisplaytype="6" name="productivity" displayname="Productivity" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/productivity.xml" ratinglevel="0" producttype="1"/>
+    <link id="cat_utilities" displaystyle="20" listdisplaytype="6" name="utilities" displayname="Utilities" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/utilities.xml" ratinglevel="0" producttype="1"/>
+    <link id="cat_finance" displaystyle="20" listdisplaytype="6" name="finance" displayname="Finance" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/finance.xml" ratinglevel="0" producttype="1"/>
+    <link id="cat_lifestyle" displaystyle="20" listdisplaytype="6" name="lifestyle" displayname="Lifestyle" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/lifestyle.xml" ratinglevel="0" producttype="1"/>
+    <link id="cat_education" displaystyle="20" listdisplaytype="6" name="education" displayname="Education" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/education.xml" ratinglevel="0" producttype="1"/>
+    <link id="cat_navigation" displaystyle="20" listdisplaytype="6" name="navigation" displayname="Navigation" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/navigation.xml" ratinglevel="0" producttype="1"/>
+    <link id="cat_arcade" displaystyle="20" listdisplaytype="6" name="arcade" displayname="Arcade" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/arcade.xml" ratinglevel="0" producttype="2"/>
+    <link id="cat_puzzle" displaystyle="20" listdisplaytype="6" name="puzzle" displayname="Puzzle" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/puzzle.xml" ratinglevel="0" producttype="2"/>
+    <link id="cat_albums" displaystyle="20" listdisplaytype="6" name="albums" displayname="Albums" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/albums.xml" ratinglevel="0" producttype="5"/>
+    <link id="cat_movies" displaystyle="20" listdisplaytype="6" name="movies" displayname="Movies" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/movies.xml" ratinglevel="0" producttype="6"/>
+  </panel>
   <panel id="tabs" type="9" displayname="Tabs">
     <link id="tab_apps" linktype="9" displaystyle="20" tabgroup="apps" displayname="Apps" name="apps"/>
     <link id="tab_games" linktype="9" displaystyle="20" tabgroup="games" displayname="Games" name="games"/>
     <link id="tab_music" linktype="9" displaystyle="20" tabgroup="music" displayname="Music" name="music"/>
     <link id="tab_video" linktype="9" displaystyle="20" tabgroup="video" displayname="Video" name="video"/>
+    <link id="tab_categories" linktype="9" displaystyle="20" tabgroup="categories" displayname="Categories" name="categories"/>
   </panel>
 </page>
