@@ -234,7 +234,7 @@ def render_usfpage(catalog, segment):
             if app["productType"] == seg["productType"]:
                 body.append("    " + link_app(catalog, seg, app))
         body.append("  </panel>")
-    body.append('  <panel id="content_categories" groupby="categories" maxrows="100" maxcolumns="1">')
+    body.append('  <panel id="content_categories" groupby="apps" maxrows="100" maxcolumns="1">')
     for cat in catalog["categories"]:
         body.append('    <link id=%s displaystyle="20" listdisplaytype="6" name=%s displayname=%s subtitle="Category" url=%s ratinglevel="0" producttype="%d"/>'
                     % (quoteattr("cat_" + cat["id"]), quoteattr(cat["id"]),

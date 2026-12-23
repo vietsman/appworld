@@ -38,7 +38,7 @@
   <panel id="content_video" groupby="video" maxrows="100" maxcolumns="1">
     <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
-  <panel id="content_categories" groupby="categories" maxrows="100" maxcolumns="1">
+  <panel id="content_categories" groupby="apps" maxrows="100" maxcolumns="1">
     <link id="cat_productivity" displaystyle="20" listdisplaytype="6" name="productivity" displayname="Productivity" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/productivity.xml" ratinglevel="0" producttype="1"/>
     <link id="cat_utilities" displaystyle="20" listdisplaytype="6" name="utilities" displayname="Utilities" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/utilities.xml" ratinglevel="0" producttype="1"/>
     <link id="cat_finance" displaystyle="20" listdisplaytype="6" name="finance" displayname="Finance" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/finance.xml" ratinglevel="0" producttype="1"/>
