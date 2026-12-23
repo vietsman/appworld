@@ -62,10 +62,4 @@
   <panel id="content_video" groupby="video" maxrows="100" maxcolumns="1">
     <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
-  <panel id="tabs" type="9" displayname="Tabs">
-    <link id="tab_apps" linktype="9" displaystyle="20" tabgroup="apps" displayname="Apps" name="apps"/>
-    <link id="tab_games" linktype="9" displaystyle="20" tabgroup="games" displayname="Games" name="games"/>
-    <link id="tab_music" linktype="9" displaystyle="20" tabgroup="music" displayname="Music" name="music"/>
-    <link id="tab_video" linktype="9" displaystyle="20" tabgroup="video" displayname="Video" name="video"/>
-  </panel>
 </page>
