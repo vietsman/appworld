@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="100002" pagetype="contentpage" name="Sky Runner">
-  <content id="100002" type="app" name="Sky Runner" vendor="Northwind Studio" vendorid="v-northwind" category="arcade" producttype="2" version="3.0.1" releasedate="2026-10-14" rating="4.1" reviewcount="902" price="Free" size="12408800" icon="images/icons/100002.png">>
+  <content id="100002" type="app" name="Sky Runner" vendor="Northwind Studio" vendorid="v-northwind" category="arcade" producttype="2" version="3.0.1" releasedate="2026-10-14" rating="4.1" reviewcount="902" price="Free" size="12408800" icon="images/icons/100002.png">
     <shortdescription>Endless runner across floating rooftops.</shortdescription>
     <description>Jump, slide and wall-run across a city in the clouds. Procedural rooftops, three difficulty tiers, and a daily challenge. Works offline; high scores are kept locally.</description>
     <images>
-      <image src="images/screenshots/100002-1.png"/>
-      <image src="images/screenshots/100002-2.png"/>
-      <image src="images/screenshots/100002-3.png"/>
+      <image src="images/screenshots/100002-1.png" imagetype="1" width="720" height="720"/>
+      <image src="images/screenshots/100002-2.png" imagetype="1" width="720" height="720"/>
+      <image src="images/screenshots/100002-3.png" imagetype="1" width="720" height="720"/>
     </images>
   </content>
 </page>
