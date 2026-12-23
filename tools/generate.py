@@ -211,18 +211,11 @@ def render_usfpage(catalog, segment):
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
     featured = [a for a in catalog["apps"]][:4]
     if featured:
-        for fname in ("apps", "Apps", "games", "Featured"):
-            body.append('  <panel id="featured_%s" type="1" displayname="%s" maxrows="1" maxcolumns="1">' % (fname, fname))
-            for app in featured:
-                seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
-                body.append("    " + link_app(catalog, seg, app))
-            body.append("  </panel>")
-    body.append('  <panel id="zz22" type="22" displayname="ZZ22">')
-    body.append("    " + link_app(catalog, catalog["segments"][0], catalog["apps"][0]))
-    body.append("  </panel>")
-    body.append('  <panel id="zz88" type="88" displayname="ZZ88">')
-    body.append("    " + link_app(catalog, catalog["segments"][0], catalog["apps"][0]))
-    body.append("  </panel>")
+        body.append('  <panel id="featured" type="1" displayname="Featured" maxrows="1" maxcolumns="1">')
+        for app in featured:
+            seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
+            body.append("    " + link_app(catalog, seg, app))
+        body.append("  </panel>")
     body.append('  <panel id="tabs-actions" type="7" displayname="Tabs">')
     for seg in catalog["segments"]:
         body.append('    <link id=%s name=%s displayname=%s subtitle=%s linktype="0" displaystyle="20" url=%s/>'
@@ -241,11 +234,10 @@ def render_usfpage(catalog, segment):
             if app["productType"] == seg["productType"]:
                 body.append("    " + link_app(catalog, seg, app))
         body.append("  </panel>")
-    # TEST: type-9 segment panel omitted
-    # body.append('  <panel id="tabs" type="9" displayname="Tabs">')
-    # for seg in catalog["segments"]:
-    #     body.append("    " + link_tab(seg))
-    # body.append("  </panel>")
+    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab(seg))
+    body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
 
