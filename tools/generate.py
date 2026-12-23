@@ -210,7 +210,7 @@ def render_usfpage(catalog, segment):
     body = ['<page id=%s pagetype="usfpage" name=%s usepagination="false">'
             % (quoteattr(segment["id"]), quoteattr(segment["title"]))]
     featured = [a for a in catalog["apps"]][:4]
-    if featured:
+    if False and featured:  # EXPERIMENT: featured panel removed
         body.append('  <panel id="featured" type="1" displayname="Featured" maxrows="1" maxcolumns="1">')
         for app in featured:
             seg = next(s for s in catalog["segments"] if s["productType"] == app["productType"])
