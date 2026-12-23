@@ -249,7 +249,7 @@ def render_availablestores(catalog):
     # The link name becomes a PPS attribute name in
     # /pps/system/appworld/available_stores, so it must not contain spaces
     # (a space makes the client's PPS write fail with EINVAL).
-    body.append('    <link id="default" name="url" displayname=%s url=%s/>'
+    body.append('    <link id="default" name="url" displaystyle="20" displayname=%s url=%s/>'
                 % (quoteattr(catalog["store"]["name"]),
                    quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/usfpage/")))
     body.append("  </panel>")
