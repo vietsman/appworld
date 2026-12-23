@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="stores" pagetype="availablestores" name="AppWorld Revival" displayname="AppWorld Revival">
-  <panel id="stores" type="1" displayname="Stores" maxrows="10" maxcolumns="1">
-    <link id="default" name="url" displayname="AppWorld Revival" url="https://vietsman.github.io/appworld/usfpage/"/>
+  <panel id="stores" type="0" displayname="Stores" maxrows="10" maxcolumns="1">
+    <link id="default" name="url" displaystyle="20" displayname="AppWorld Revival" url="https://vietsman.github.io/appworld/ClientAPI/usfpage/"/>
   </panel>
 </page>

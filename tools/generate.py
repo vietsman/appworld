@@ -245,7 +245,7 @@ def render_usfpage(catalog, segment):
 def render_availablestores(catalog):
     body = ['<page id="stores" pagetype="availablestores" name=%s displayname=%s>'
             % (quoteattr(catalog["store"]["name"]), quoteattr(catalog["store"]["name"]))]
-    body.append('  <panel id="stores" type="1" displayname="Stores" maxrows="10" maxcolumns="1">')
+    body.append('  <panel id="stores" type="0" displayname="Stores" maxrows="10" maxcolumns="1">')
     # The link name becomes a PPS attribute name in
     # /pps/system/appworld/available_stores, so it must not contain spaces
     # (a space makes the client's PPS write fail with EINVAL).
