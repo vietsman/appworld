@@ -196,22 +196,14 @@ def link_app(catalog, segment, app):
     card = {5: 3, 6: 4}.get(app["productType"], 2)
     # listdisplaytype is parsed as an integer by the stock client; 6 selects
     # the content-row path in the row-type selector (sub_10AFDC).
-    icon = catalog["store"]["baseUrl"].rstrip("/") + "/images/icons/%s.png" % app["id"]
     return ('<link id=%s displaystyle="%d" listdisplaytype="6" name=%s displayname=%s subtitle=%s '
-            'url=%s icon=%s ratinglevel="%d" producttype="%d">'
-            '<content id=%s type=%s name=%s vendor=%s icon=%s price=%s rating="%s"/>'
-            '<images><image src=%s imagetype="1" width="96" height="96"/></images>'
-            '</link>'
+            'url=%s icon=%s ratinglevel="%d" producttype="%d"/>'
             % (quoteattr(app["id"]), card,
                quoteattr(app["id"]), quoteattr(app["name"]),
                quoteattr(vendor_name(catalog, app["vendorId"])),
                quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/contentpage/%s/" % app["id"]),
                quoteattr("images/icons/%s.png" % app["id"]),
-               int(float(app["rating"])), app["productType"],
-               quoteattr(app["id"]), quoteattr("media" if app["productType"] in (5, 6) else "app"),
-               quoteattr(app["name"]), quoteattr(app.get("vendor", "")),
-               quoteattr(icon), quoteattr(app["price"]), app["rating"],
-               quoteattr(icon)))
+               int(float(app["rating"])), app["productType"]))
 
 
 def render_usfpage(catalog, segment):
@@ -242,11 +234,10 @@ def render_usfpage(catalog, segment):
             if app["productType"] == seg["productType"]:
                 body.append("    " + link_app(catalog, seg, app))
         body.append("  </panel>")
-    # EXPERIMENT exp2: type-9 panel omitted
-    # body.append('  <panel id="tabs" type="9" displayname="Tabs">')
-    # for seg in catalog["segments"]:
-    #     body.append("    " + link_tab(seg))
-    # body.append("  </panel>")
+    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab(seg))
+    body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
 
