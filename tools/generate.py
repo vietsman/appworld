@@ -315,28 +315,34 @@ def render_contentpage(catalog, app):
     package_attr = ""
     if os.path.exists(os.path.join(ROOT, "packages", app["id"] + ".bar")):
         package_attr = " package=%s" % quoteattr("packages/%s.bar" % app["id"])
-    body.append('  <content id=%s type=%s name=%s vendor=%s vendorid=%s category=%s '
+    body.append('  <panel id="detail" type="13" displayname=%s maxrows="1" maxcolumns="1">'
+                % quoteattr(app["name"]))
+    body.append('    <link id=%s linktype="9" displaystyle="2" listdisplaytype="6" name=%s '
+                'displayname=%s subtitle=%s url=%s icon=%s ratinglevel="%d" producttype="%d">'
+                % (quoteattr(app["id"]), quoteattr(app["id"]),
+                   quoteattr(app["name"]), quoteattr(vendor),
+                   quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/contentpage/%s/" % app["id"]),
+                   quoteattr("images/icons/%s.png" % app["id"]),
+                   int(float(app["rating"])), app["productType"]))
+    body.append('      <content id=%s type=%s name=%s vendor=%s vendorid=%s category=%s '
                 'producttype="%d" version=%s releasedate=%s rating="%s" reviewcount="%d" '
-                'price=%s size="%d" icon=%s'
+                'price=%s size="%d" icon=%s%s>'
                 % (quoteattr(app["id"]),
                    quoteattr("media" if app["productType"] in (5, 6) else "app"),
                    quoteattr(app["name"]), quoteattr(vendor), quoteattr(app["vendorId"]),
                    quoteattr(app["category"]), app["productType"], quoteattr(app["version"]),
                    quoteattr(app["releaseDate"]), app["rating"], app["reviewCount"],
                    quoteattr(app["price"]), app["size"],
-                   quoteattr("images/icons/%s.png" % app["id"])) + package_attr + ">")
-    body.append("    <shortdescription>%s</shortdescription>" % escape(app["shortDescription"]))
-    body.append("    <description>%s</description>" % escape(app["description"]))
-    body.append("    <images>")
+                   quoteattr("images/icons/%s.png" % app["id"]), package_attr))
+    body.append("        <shortdescription>%s</shortdescription>" % escape(app["shortDescription"]))
+    body.append("        <description>%s</description>" % escape(app["description"]))
+    body.append("        <images>")
     for n in range(1, app["screenshots"] + 1):
-        body.append('      <image src=%s imagetype="1" width="720" height="720"/>'
+        body.append('          <image src=%s imagetype="1" width="720" height="720"/>'
                     % quoteattr("images/screenshots/%s-%d.png" % (app["id"], n)))
-    body.append("    </images>")
-    body.append("  </content>")
-    # A body panel gives the pushed page list rows (PageDataModel path).
-    body.append('  <panel id="detail" name=%s maxrows="20" maxcolumns="1">' % quoteattr(app["name"]))
-    seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
-    body.append("    " + link_app(catalog, seg, app))
+    body.append("        </images>")
+    body.append("      </content>")
+    body.append("    </link>")
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
