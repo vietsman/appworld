@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="education" pagetype="categorypage" name="Education">
-  <panel id="all" name="Education" maxrows="100" maxcolumns="1">
+  <panel id="tabs" type="9" displayname="Tabs">
+    <link id="tab_all" linktype="9" displaystyle="20" tabgroup="all" displayname="All" name="all"/>
+    <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
+  </panel>
+  <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
     <link id="100009" displaystyle="2" listdisplaytype="6" name="100009" displayname="Flash Cards" subtitle="Chalkboard" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100009/" icon="images/icons/100009.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>

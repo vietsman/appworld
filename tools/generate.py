@@ -348,30 +348,34 @@ def render_contentpage(catalog, app):
     return xml_doc("\n".join(body))
 
 
-def render_categorypage(catalog, cat):
-    apps = [a for a in catalog["apps"] if a["category"] == cat["id"]]
-    body = ['<page id=%s pagetype="categorypage" name=%s>'
-            % (quoteattr(cat["id"]), quoteattr(cat["title"]))]
-    body.append('  <panel id="all" name=%s maxrows="100" maxcolumns="1">' % quoteattr(cat["title"]))
+def render_listing_page(page_id, pagetype, title, apps, catalog):
+    # StorePage::onPage only builds the body list when it sees a type-9 panel
+    # with more than one link (it creates the PageDataModel and per-tab
+    # GroupDataModels there).  The linktype-9 link names the tab group that
+    # the content panel's groupby attribute fills.
+    body = ['<page id=%s pagetype=%s name=%s>'
+            % (quoteattr(page_id), quoteattr(pagetype), quoteattr(title))]
+    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    body.append('    <link id="tab_all" linktype="9" displaystyle="20" tabgroup="all" displayname="All" name="all"/>')
+    body.append('    <link id="tab_end" linktype="8" displaystyle="20" name="end"/>')
+    body.append("  </panel>")
+    body.append('  <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">')
     for app in apps:
         seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
         body.append("    " + link_app(catalog, seg, app))
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
+
+
+def render_categorypage(catalog, cat):
+    apps = [a for a in catalog["apps"] if a["category"] == cat["id"]]
+    return render_listing_page(cat["id"], "categorypage", cat["title"], apps, catalog)
 
 
 def render_vendorpage(catalog, vendor):
     apps = [a for a in catalog["apps"] if a["vendorId"] == vendor["id"]]
-    body = ['<page id=%s pagetype="vendorpage" name=%s>'
-            % (quoteattr(vendor["id"]), quoteattr(vendor["name"]))]
-    body.append('  <panel id="all" name=%s maxrows="100" maxcolumns="1">' % quoteattr(vendor["name"]))
-    for app in apps:
-        seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
-        body.append("    " + link_app(catalog, seg, app))
-    body.append("  </panel>")
-    body.append("</page>")
-    return xml_doc("\n".join(body))
+    return render_listing_page(vendor["id"], "vendorpage", vendor["name"], apps, catalog)
 
 
 def render_storeconfig(catalog):

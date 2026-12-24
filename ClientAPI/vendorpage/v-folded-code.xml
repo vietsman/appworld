@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-folded-code" pagetype="vendorpage" name="Folded Code">
-  <panel id="all" name="Folded Code" maxrows="100" maxcolumns="1">
+  <panel id="tabs" type="9" displayname="Tabs">
+    <link id="tab_all" linktype="9" displaystyle="20" tabgroup="all" displayname="All" name="all"/>
+    <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
+  </panel>
+  <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
     <link id="100001" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>
