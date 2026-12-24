@@ -352,7 +352,7 @@ def render_categorypage(catalog, cat):
     apps = [a for a in catalog["apps"] if a["category"] == cat["id"]]
     body = ['<page id=%s pagetype="categorypage" name=%s>'
             % (quoteattr(cat["id"]), quoteattr(cat["title"]))]
-    body.append('  <panel id="all" name=%s type="grid">' % quoteattr(cat["title"]))
+    body.append('  <panel id="all" name=%s type="30">' % quoteattr(cat["title"]))
     for app in apps:
         seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
         body.append("    " + link_app(catalog, seg, app))
@@ -365,7 +365,7 @@ def render_vendorpage(catalog, vendor):
     apps = [a for a in catalog["apps"] if a["vendorId"] == vendor["id"]]
     body = ['<page id=%s pagetype="vendorpage" name=%s>'
             % (quoteattr(vendor["id"]), quoteattr(vendor["name"]))]
-    body.append('  <panel id="all" name=%s type="grid">' % quoteattr(vendor["name"]))
+    body.append('  <panel id="all" name=%s type="30">' % quoteattr(vendor["name"]))
     for app in apps:
         seg = next(x for x in catalog["segments"] if x["productType"] == app["productType"])
         body.append("    " + link_app(catalog, seg, app))
