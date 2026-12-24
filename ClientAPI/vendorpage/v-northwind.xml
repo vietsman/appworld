@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-northwind" pagetype="vendorpage" name="Northwind Studio">
   <panel id="all" name="Northwind Studio" type="grid">
-    <content id="100002" type="app" name="Sky Runner" vendor="Northwind Studio" icon="images/icons/100002.png" price="Free" rating="4.1"/>
+    <link id="100002" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2"/>
   </panel>
 </page>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-reel-house" pagetype="vendorpage" name="Reel House">
   <panel id="all" name="Reel House" type="grid">
-    <content id="100006" type="media" name="Short Reel (Movie)" vendor="Reel House" icon="images/icons/100006.png" price="$4.99" rating="3.8"/>
+    <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
 </page>
