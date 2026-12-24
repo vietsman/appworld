@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-bit-blocks" pagetype="vendorpage" name="Bit Blocks">
-  <panel id="all" name="Bit Blocks" type="grid">
+  <panel id="all" name="Bit Blocks" type="30">
     <link id="100012" displaystyle="2" listdisplaytype="6" name="100012" displayname="Bit Blocks" subtitle="Bit Blocks" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100012/" icon="images/icons/100012.png" ratinglevel="4" producttype="2"/>
   </panel>
 </page>

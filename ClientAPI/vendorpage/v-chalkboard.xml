@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-chalkboard" pagetype="vendorpage" name="Chalkboard">
-  <panel id="all" name="Chalkboard" type="grid">
+  <panel id="all" name="Chalkboard" type="30">
     <link id="100009" displaystyle="2" listdisplaytype="6" name="100009" displayname="Flash Cards" subtitle="Chalkboard" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100009/" icon="images/icons/100009.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>
