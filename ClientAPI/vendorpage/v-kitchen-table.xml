@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-kitchen-table" pagetype="vendorpage" name="Kitchen Table Software">
-  <panel id="all" name="Kitchen Table Software" type="30">
+  <panel id="all" name="Kitchen Table Software" maxrows="100" maxcolumns="1">
     <link id="100008" displaystyle="2" listdisplaytype="6" name="100008" displayname="Recipe Box" subtitle="Kitchen Table Software" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100008/" icon="images/icons/100008.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>

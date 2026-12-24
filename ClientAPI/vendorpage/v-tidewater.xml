@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-tidewater" pagetype="vendorpage" name="Tidewater Labs">
-  <panel id="all" name="Tidewater Labs" type="30">
+  <panel id="all" name="Tidewater Labs" maxrows="100" maxcolumns="1">
     <link id="100003" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>

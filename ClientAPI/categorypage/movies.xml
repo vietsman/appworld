@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="movies" pagetype="categorypage" name="Movies">
-  <panel id="all" name="Movies" type="30">
+  <panel id="all" name="Movies" maxrows="100" maxcolumns="1">
     <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
 </page>

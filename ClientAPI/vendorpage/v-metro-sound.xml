@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="v-metro-sound" pagetype="vendorpage" name="Metro Sound">
-  <panel id="all" name="Metro Sound" type="30">
+  <panel id="all" name="Metro Sound" maxrows="100" maxcolumns="1">
     <link id="100005" displaystyle="3" listdisplaytype="6" name="100005" displayname="Metro Tunes (Album)" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100005/" icon="images/icons/100005.png" ratinglevel="4" producttype="5"/>
     <link id="100010" displaystyle="3" listdisplaytype="6" name="100010" displayname="Night Radio" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100010/" icon="images/icons/100010.png" ratinglevel="4" producttype="5"/>
   </panel>

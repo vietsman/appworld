@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="productivity" pagetype="categorypage" name="Productivity">
-  <panel id="all" name="Productivity" type="30">
+  <panel id="all" name="Productivity" maxrows="100" maxcolumns="1">
     <link id="100001" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>
