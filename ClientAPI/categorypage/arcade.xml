@@ -5,6 +5,6 @@
     <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
   </panel>
   <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
-    <link id="100002" linktype="3" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2"/>
+    <link id="100002" linktype="3" displaystyle="2" listdisplaytype="6" name="100002" displayname="Sky Runner" subtitle="Northwind Studio" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100002/" icon="images/icons/100002.png" ratinglevel="4" producttype="2" childlink="true" morelink="true"/>
   </panel>
 </page>

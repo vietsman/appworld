@@ -197,7 +197,7 @@ def link_app(catalog, segment, app):
     # listdisplaytype is parsed as an integer by the stock client; 6 selects
     # the content-row path in the row-type selector (sub_10AFDC).
     return ('<link id=%s linktype="3" displaystyle="%d" listdisplaytype="6" name=%s displayname=%s subtitle=%s '
-            'url=%s icon=%s ratinglevel="%d" producttype="%d"/>'
+            'url=%s icon=%s ratinglevel="%d" producttype="%d" childlink="true" morelink="true"/>'
             % (quoteattr(app["id"]), card,
                quoteattr(app["id"]), quoteattr(app["name"]),
                quoteattr(vendor_name(catalog, app["vendorId"])),
