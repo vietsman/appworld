@@ -5,6 +5,6 @@
     <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
   </panel>
   <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
-    <link id="100008" linktype="3" displaystyle="2" listdisplaytype="6" name="100008" displayname="Recipe Box" subtitle="Kitchen Table Software" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100008/" icon="images/icons/100008.png" ratinglevel="4" producttype="1" childlink="true" morelink="true"/>
+    <link id="100008" linktype="3" displaystyle="2" listdisplaytype="6" name="100008" displayname="Recipe Box" subtitle="Kitchen Table Software" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100008/" icon="images/icons/100008.png" ratinglevel="4" producttype="1" childlink="true" morelink="true" isaction="true"/>
   </panel>
 </page>

@@ -5,7 +5,7 @@
     <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
   </panel>
   <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
-    <link id="100005" linktype="3" displaystyle="3" listdisplaytype="6" name="100005" displayname="Metro Tunes (Album)" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100005/" icon="images/icons/100005.png" ratinglevel="4" producttype="5" childlink="true" morelink="true"/>
-    <link id="100010" linktype="3" displaystyle="3" listdisplaytype="6" name="100010" displayname="Night Radio" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100010/" icon="images/icons/100010.png" ratinglevel="4" producttype="5" childlink="true" morelink="true"/>
+    <link id="100005" linktype="3" displaystyle="3" listdisplaytype="6" name="100005" displayname="Metro Tunes (Album)" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100005/" icon="images/icons/100005.png" ratinglevel="4" producttype="5" childlink="true" morelink="true" isaction="true"/>
+    <link id="100010" linktype="3" displaystyle="3" listdisplaytype="6" name="100010" displayname="Night Radio" subtitle="Metro Sound" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100010/" icon="images/icons/100010.png" ratinglevel="4" producttype="5" childlink="true" morelink="true" isaction="true"/>
   </panel>
 </page>
