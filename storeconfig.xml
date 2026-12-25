@@ -5,7 +5,7 @@
   </options>
   <options name="Deep Links" producttypes="Deep Links">
     <option name="usfpage" url="usfpage"><![CDATA[%2usfpage/]]></option>
-    <option name="contentpage" url="contentpage"><![CDATA[%2contentpage/%1/]]></option>
+    <option name="contentpage" url="contentpage"><![CDATA[%2contentpage/]]></option>
     <option name="categorypage" url="categorypage"><![CDATA[%2categorypage/%1/]]></option>
     <option name="vendorpage" url="vendorpage"><![CDATA[%2vendorpage/%1/]]></option>
   </options>
