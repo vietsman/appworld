@@ -5,6 +5,6 @@
     <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
   </panel>
   <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
-    <link id="100003" linktype="3" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1" childlink="true" morelink="true" isaction="true"/>
+    <link id="100003" linktype="3" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>

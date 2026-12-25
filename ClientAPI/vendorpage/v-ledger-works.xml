@@ -5,6 +5,6 @@
     <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
   </panel>
   <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
-    <link id="100007" linktype="3" displaystyle="2" listdisplaytype="6" name="100007" displayname="Ledger Lite" subtitle="Ledger Works" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100007/" icon="images/icons/100007.png" ratinglevel="4" producttype="1" childlink="true" morelink="true" isaction="true"/>
+    <link id="100007" linktype="3" displaystyle="2" listdisplaytype="6" name="100007" displayname="Ledger Lite" subtitle="Ledger Works" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100007/" icon="images/icons/100007.png" ratinglevel="4" producttype="1"/>
   </panel>
 </page>
