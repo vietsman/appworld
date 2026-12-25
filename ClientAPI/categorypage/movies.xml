@@ -5,6 +5,6 @@
     <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
   </panel>
   <panel id="content_all" groupby="all" maxrows="100" maxcolumns="1">
-    <link id="100006" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
+    <link id="100006" linktype="3" displaystyle="4" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6"/>
   </panel>
 </page>
