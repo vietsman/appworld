@@ -23,7 +23,7 @@
     </link>
   </panel>
   <panel groupby="details" maxrows="100" maxcolumns="1">
-    <link id="100012-shot-1" linktype="3" displaystyle="20" listdisplaytype="6" showicon="true" name="100012-shot-1" displayname="Screenshot 1" subtitle="Bit Blocks" url="https://vietsman.github.io/appworld/images/screenshots/100012-1.png" icon="https://vietsman.github.io/appworld/images/screenshots/100012-1.png" ratinglevel="0" producttype="2">
+    <link id="100012-shot-1" linktype="3" displaystyle="20" listdisplaytype="6" showicon="true" name="100012-shot-1" displayname="X" subtitle="Bit Blocks" url="https://vietsman.github.io/appworld/images/screenshots/100012-1.png" icon="https://vietsman.github.io/appworld/images/screenshots/100012-1.png" ratinglevel="0" producttype="2">
       <images><image src="https://vietsman.github.io/appworld/images/screenshots/100012-1.png" imagetype="1" external="true" width="720" height="720"/></images>
     </link>
     <link id="100012-shot-2" linktype="3" displaystyle="20" listdisplaytype="6" showicon="true" name="100012-shot-2" displayname="Screenshot 2" subtitle="Bit Blocks" url="https://vietsman.github.io/appworld/images/screenshots/100012-2.png" icon="https://vietsman.github.io/appworld/images/screenshots/100012-2.png" ratinglevel="0" producttype="2">
