@@ -363,7 +363,7 @@ def render_contentpage(catalog, app):
                        quoteattr("%s-shot-%d" % (app["id"], n)),
                        quoteattr("Screenshot %d" % n), quoteattr(app["name"]),
                        quoteattr(shot), quoteattr(shot), app["productType"]))
-        body.append('      <images><image src=%s imagetype="1" width="720" height="720"/></images>'
+        body.append('      <images><image src=%s imagetype="1" external="true" width="720" height="720"/></images>'
                     % quoteattr(shot))
         body.append('    </link>')
     body.append("  </panel>")
