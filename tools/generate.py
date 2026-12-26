@@ -308,34 +308,43 @@ def render_locker_page(page_id, pagetype, title, catalog):
     return xml_doc("\n".join(body))
 
 
+def release_ms(date_str):
+    import datetime
+    d = datetime.datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+    return int(d.timestamp() * 1000)
+
+
 def render_contentpage(catalog, app):
     vendor = vendor_name(catalog, app["vendorId"])
+    cat_title = category_title(catalog, app["category"])
+    base = catalog["store"]["baseUrl"].rstrip("/")
     body = ['<page id=%s pagetype="contentpage" name=%s>'
             % (quoteattr(app["id"]), quoteattr(app["name"]))]
-    package_attr = ""
-    if os.path.exists(os.path.join(ROOT, "packages", app["id"] + ".bar")):
-        package_attr = " package=%s" % quoteattr("packages/%s.bar" % app["id"])
     body.append('  <panel id="detail" type="13" displayname=%s maxrows="1" maxcolumns="1">'
                 % quoteattr(app["name"]))
     body.append('    <link id=%s linktype="9" displaystyle="2" listdisplaytype="6" name=%s '
                 'displayname=%s subtitle=%s url=%s icon=%s ratinglevel="%d" producttype="%d">'
                 % (quoteattr(app["id"]), quoteattr(app["id"]),
                    quoteattr(app["name"]), quoteattr(vendor),
-                   quoteattr(catalog["store"]["baseUrl"].rstrip("/") + "/ClientAPI/contentpage/%s/" % app["id"]),
+                   quoteattr(base + "/ClientAPI/contentpage/%s/" % app["id"]),
                    quoteattr("images/icons/%s.png" % app["id"]),
                    int(float(app["rating"])), app["productType"]))
-    body.append('      <content id=%s type=%s name=%s vendor=%s vendorid=%s category=%s '
-                'producttype="%d" version=%s releasedate=%s rating="%s" reviewcount="%d" '
-                'price=%s size="%d" icon=%s%s>'
-                % (quoteattr(app["id"]),
-                   quoteattr("media" if app["productType"] in (5, 6) else "app"),
-                   quoteattr(app["name"]), quoteattr(vendor), quoteattr(app["vendorId"]),
-                   quoteattr(app["category"]), app["productType"], quoteattr(app["version"]),
-                   quoteattr(app["releaseDate"]), app["rating"], app["reviewCount"],
-                   quoteattr(app["price"]), app["size"],
-                   quoteattr("images/icons/%s.png" % app["id"]), package_attr))
-    body.append("        <shortdescription>%s</shortdescription>" % escape(app["shortDescription"]))
-    body.append("        <description>%s</description>" % escape(app["description"]))
+    body.append('      <content id=%s rating="%s" reviewCount="%d">'
+                % (quoteattr(app["id"]), app["rating"], app["reviewCount"]))
+    body.append('        <name>%s</name>' % escape(app["name"]))
+    body.append('        <shortdescription>%s</shortdescription>' % escape(app["shortDescription"]))
+    body.append('        <description>%s</description>' % escape(app["description"]))
+    body.append('        <vendor id=%s>%s</vendor>' % (quoteattr(app["vendorId"]), escape(vendor)))
+    body.append('        <product type="%d" icon=%s name=%s contenttype="%d" ratingcode=%s/>'
+                % (app["productType"], quoteattr("images/icons/%s.png" % app["id"]),
+                   quoteattr(app["name"]), app["productType"], quoteattr(str(app["rating"]))))
+    body.append('        <filebundle id=%s version=%s reldate="%d" size="%d" instsize="%d"/>'
+                % (quoteattr(app["id"]), quoteattr(app["version"]),
+                   release_ms(app["releaseDate"]), app["size"], app["size"]))
+    body.append('        <categories>')
+    body.append('          <category id=%s name=%s/>' % (quoteattr(app["category"]), quoteattr(cat_title)))
+    body.append('        </categories>')
+    body.append('        <support email="support@example.com" homepage=%s/>' % quoteattr(base + "/"))
     body.append("        <images>")
     for n in range(1, app["screenshots"] + 1):
         body.append('          <image src=%s imagetype="1" width="720" height="720"/>'
