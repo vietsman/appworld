@@ -21,7 +21,7 @@
       </content>
     </link>
   </panel>
-  <panel id="content_details" displayname="Screenshots" groupby="details" maxrows="100" maxcolumns="1">
+  <panel id="Screenshots" displayname="Screenshots" groupby="details" maxrows="100" maxcolumns="1">
     <link id="100008-shot-1" linktype="3" displaystyle="20" listdisplaytype="6" showicon="true" name="100008-shot-1" displayname="Screenshot 1" subtitle="Recipe Box" url="https://vietsman.github.io/appworld/images/screenshots/100008-1.png" icon="https://vietsman.github.io/appworld/images/screenshots/100008-1.png" ratinglevel="0" producttype="1">
       <images><image src="https://vietsman.github.io/appworld/images/screenshots/100008-1.png" imagetype="1" external="true" width="720" height="720"/></images>
     </link>
