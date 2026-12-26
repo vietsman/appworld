@@ -21,7 +21,7 @@
       </content>
     </link>
   </panel>
-  <panel id="content_details" groupby="details" maxrows="100" maxcolumns="1">
+  <panel id="content_details" type="8" groupby="details" maxrows="100" maxcolumns="1">
     <link id="100007-shot-1" linktype="3" displaystyle="20" listdisplaytype="6" name="100007-shot-1" displayname="Screenshot 1" subtitle="Ledger Lite" url="https://vietsman.github.io/appworld/images/screenshots/100007-1.png" icon="https://vietsman.github.io/appworld/images/screenshots/100007-1.png" ratinglevel="0" producttype="1"/>
     <link id="100007-shot-2" linktype="3" displaystyle="20" listdisplaytype="6" name="100007-shot-2" displayname="Screenshot 2" subtitle="Ledger Lite" url="https://vietsman.github.io/appworld/images/screenshots/100007-2.png" icon="https://vietsman.github.io/appworld/images/screenshots/100007-2.png" ratinglevel="0" producttype="1"/>
   </panel>

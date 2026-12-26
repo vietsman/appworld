@@ -354,7 +354,7 @@ def render_contentpage(catalog, app):
     body.append("      </content>")
     body.append("    </link>")
     body.append("  </panel>")
-    body.append('  <panel id="content_details" groupby="details" maxrows="100" maxcolumns="1">')
+    body.append('  <panel id="content_details" type="8" groupby="details" maxrows="100" maxcolumns="1">')
     for n in range(1, app["screenshots"] + 1):
         shot = base + "/images/screenshots/%s-%d.png" % (app["id"], n)
         body.append('    <link id=%s linktype="3" displaystyle="20" listdisplaytype="6" name=%s '
