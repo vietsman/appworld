@@ -354,6 +354,20 @@ def render_contentpage(catalog, app):
     body.append("      </content>")
     body.append("    </link>")
     body.append("  </panel>")
+    body.append('  <panel id="content_details" groupby="details" maxrows="100" maxcolumns="1">')
+    for n in range(1, app["screenshots"] + 1):
+        shot = base + "/images/screenshots/%s-%d.png" % (app["id"], n)
+        body.append('    <link id=%s linktype="3" displaystyle="20" listdisplaytype="6" name=%s '
+                    'displayname=%s subtitle=%s url=%s icon=%s ratinglevel="0" producttype="%d"/>'
+                    % (quoteattr("%s-shot-%d" % (app["id"], n)),
+                       quoteattr("%s-shot-%d" % (app["id"], n)),
+                       quoteattr("Screenshot %d" % n), quoteattr(app["name"]),
+                       quoteattr(shot), quoteattr(shot), app["productType"]))
+    body.append("  </panel>")
+    body.append('  <panel id="tabs" type="9" displayname="Tabs">')
+    body.append('    <link id="tab_details" linktype="9" displaystyle="20" tabgroup="details" displayname="Details" name="details"/>')
+    body.append('    <link id="tab_end" linktype="8" displaystyle="20" name="end"/>')
+    body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))
 
