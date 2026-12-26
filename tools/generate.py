@@ -327,8 +327,9 @@ def render_contentpage(catalog, app):
                 % (quoteattr(app["id"]), quoteattr(app["id"]),
                    quoteattr(app["name"]), quoteattr(vendor),
                    quoteattr(base + "/ClientAPI/contentpage/%s/" % app["id"]),
-                   quoteattr("images/icons/%s.png" % app["id"]),
+                   quoteattr(base + "/images/icons/%s.png" % app["id"]),
                    int(float(app["rating"])), app["productType"]))
+    body.append('      <description>%s</description>' % escape(app["description"]))
     body.append('      <content id=%s rating="%s" reviewCount="%d">'
                 % (quoteattr(app["id"]), app["rating"], app["reviewCount"]))
     body.append('        <name>%s</name>' % escape(app["name"]))
@@ -336,7 +337,7 @@ def render_contentpage(catalog, app):
     body.append('        <description>%s</description>' % escape(app["description"]))
     body.append('        <vendor id=%s>%s</vendor>' % (quoteattr(app["vendorId"]), escape(vendor)))
     body.append('        <product type="%d" icon=%s name=%s contenttype="%d" ratingcode=%s/>'
-                % (app["productType"], quoteattr("images/icons/%s.png" % app["id"]),
+                % (app["productType"], quoteattr(base + "/images/icons/%s.png" % app["id"]),
                    quoteattr(app["name"]), app["productType"], quoteattr(str(app["rating"]))))
     body.append('        <filebundle id=%s version=%s reldate="%d" size="%d" instsize="%d"/>'
                 % (quoteattr(app["id"]), quoteattr(app["version"]),
@@ -348,7 +349,7 @@ def render_contentpage(catalog, app):
     body.append("        <images>")
     for n in range(1, app["screenshots"] + 1):
         body.append('          <image src=%s imagetype="1" width="720" height="720"/>'
-                    % quoteattr("images/screenshots/%s-%d.png" % (app["id"], n)))
+                    % quoteattr(base + "/images/screenshots/%s-%d.png" % (app["id"], n)))
     body.append("        </images>")
     body.append("      </content>")
     body.append("    </link>")

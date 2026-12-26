@@ -1,20 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <page id="100003" pagetype="contentpage" name="Tide Clock">
   <panel id="detail" type="13" displayname="Tide Clock" maxrows="1" maxcolumns="1">
-    <link id="100003" linktype="9" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="images/icons/100003.png" ratinglevel="4" producttype="1">
+    <link id="100003" linktype="9" displaystyle="2" listdisplaytype="6" name="100003" displayname="Tide Clock" subtitle="Tidewater Labs" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100003/" icon="https://vietsman.github.io/appworld/images/icons/100003.png" ratinglevel="4" producttype="1">
+      <description>A single screen that shows high and low tides, sunrise, sunset and the current moon phase for a list of saved harbors. Data is bundled for offline use.</description>
       <content id="100003" rating="4.7" reviewCount="41">
         <name>Tide Clock</name>
         <shortdescription>Tides, sunrise and moon phase at a glance.</shortdescription>
         <description>A single screen that shows high and low tides, sunrise, sunset and the current moon phase for a list of saved harbors. Data is bundled for offline use.</description>
         <vendor id="v-tidewater">Tidewater Labs</vendor>
-        <product type="1" icon="images/icons/100003.png" name="Tide Clock" contenttype="1" ratingcode="4.7"/>
+        <product type="1" icon="https://vietsman.github.io/appworld/images/icons/100003.png" name="Tide Clock" contenttype="1" ratingcode="4.7"/>
         <filebundle id="100003" version="0.9.4" reldate="1796428800000" size="720400" instsize="720400"/>
         <categories>
           <category id="utilities" name="Utilities"/>
         </categories>
         <support email="support@example.com" homepage="https://vietsman.github.io/appworld/"/>
         <images>
-          <image src="images/screenshots/100003-1.png" imagetype="1" width="720" height="720"/>
+          <image src="https://vietsman.github.io/appworld/images/screenshots/100003-1.png" imagetype="1" width="720" height="720"/>
         </images>
       </content>
     </link>
