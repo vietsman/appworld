@@ -243,7 +243,9 @@ def render_usfpage(catalog, segment):
                        cat["productType"]))
     body.append("  </panel>")
     body.append('  <panel id="tabs" type="9" displayname="Tabs">')
-    body.append('    <link id="tab_end" linktype="8" displaystyle="20" name="end"/>')
+    for seg in catalog["segments"]:
+        body.append("    " + link_tab(seg))
+    body.append('    <link id="tab_categories" linktype="9" displaystyle="20" tabgroup="categories" displayname="Categories" name="categories"/>')
     body.append("  </panel>")
     body.append("</page>")
     return xml_doc("\n".join(body))

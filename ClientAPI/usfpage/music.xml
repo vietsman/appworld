@@ -51,6 +51,10 @@
     <link id="cat_movies" displaystyle="20" listdisplaytype="6" name="movies" displayname="Movies" subtitle="Category" url="https://vietsman.github.io/appworld/ClientAPI/categorypage/movies.xml" ratinglevel="0" producttype="6"/>
   </panel>
   <panel id="tabs" type="9" displayname="Tabs">
-    <link id="tab_end" linktype="8" displaystyle="20" name="end"/>
+    <link id="tab_apps" linktype="9" displaystyle="20" tabgroup="apps" displayname="Apps" name="apps"/>
+    <link id="tab_games" linktype="9" displaystyle="20" tabgroup="games" displayname="Games" name="games"/>
+    <link id="tab_music" linktype="9" displaystyle="20" tabgroup="music" displayname="Music" name="music"/>
+    <link id="tab_video" linktype="9" displaystyle="20" tabgroup="video" displayname="Video" name="video"/>
+    <link id="tab_categories" linktype="9" displaystyle="20" tabgroup="categories" displayname="Categories" name="categories"/>
   </panel>
 </page>
