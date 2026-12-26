@@ -2,9 +2,17 @@
 <page id="100001" pagetype="contentpage" name="Paper Notes">
   <panel id="detail" type="13" displayname="Paper Notes" maxrows="1" maxcolumns="1">
     <link id="100001" linktype="9" displaystyle="2" listdisplaytype="6" name="100001" displayname="Paper Notes" subtitle="Folded Code" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100001/" icon="images/icons/100001.png" ratinglevel="4" producttype="1">
-      <content id="100001" type="app" name="Paper Notes" vendor="Folded Code" vendorid="v-folded-code" category="productivity" producttype="1" version="1.2.0" releasedate="2026-11-02" rating="4.5" reviewcount="128" price="$2.99" size="1834500" icon="images/icons/100001.png" package="packages/100001.bar">
+      <content id="100001" rating="4.5" reviewCount="128">
+        <name>Paper Notes</name>
         <shortdescription>Fast, plain-text notes with folders and search.</shortdescription>
         <description>Paper Notes keeps your notes as plain text files you own. Organize them in folders, search across everything instantly, and export a whole folder as a zip. Includes a dark writing theme and a distraction-free mode.</description>
+        <vendor id="v-folded-code">Folded Code</vendor>
+        <product type="1" icon="images/icons/100001.png" name="Paper Notes" contenttype="1" ratingcode="4.5"/>
+        <filebundle id="100001" version="1.2.0" reldate="1793577600000" size="1834500" instsize="1834500"/>
+        <categories>
+          <category id="productivity" name="Productivity"/>
+        </categories>
+        <support email="support@example.com" homepage="https://vietsman.github.io/appworld/"/>
         <images>
           <image src="images/screenshots/100001-1.png" imagetype="1" width="720" height="720"/>
           <image src="images/screenshots/100001-2.png" imagetype="1" width="720" height="720"/>

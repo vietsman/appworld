@@ -2,9 +2,17 @@
 <page id="100006" pagetype="contentpage" name="Short Reel (Movie)">
   <panel id="detail" type="13" displayname="Short Reel (Movie)" maxrows="1" maxcolumns="1">
     <link id="100006" linktype="9" displaystyle="2" listdisplaytype="6" name="100006" displayname="Short Reel (Movie)" subtitle="Reel House" url="https://vietsman.github.io/appworld/ClientAPI/contentpage/100006/" icon="images/icons/100006.png" ratinglevel="3" producttype="6">
-      <content id="100006" type="media" name="Short Reel (Movie)" vendor="Reel House" vendorid="v-reel-house" category="movies" producttype="6" version="1.0.0" releasedate="2026-07-08" rating="3.8" reviewcount="9" price="$4.99" size="512000000" icon="images/icons/100006.png">
+      <content id="100006" rating="3.8" reviewCount="9">
+        <name>Short Reel (Movie)</name>
         <shortdescription>Sample movie placeholder for the video segment.</shortdescription>
         <description>Generic video placeholder: a short film entry with metadata only. The media pipeline is a placeholder in this revival build.</description>
+        <vendor id="v-reel-house">Reel House</vendor>
+        <product type="6" icon="images/icons/100006.png" name="Short Reel (Movie)" contenttype="6" ratingcode="3.8"/>
+        <filebundle id="100006" version="1.0.0" reldate="1783468800000" size="512000000" instsize="512000000"/>
+        <categories>
+          <category id="movies" name="Movies"/>
+        </categories>
+        <support email="support@example.com" homepage="https://vietsman.github.io/appworld/"/>
         <images>
           <image src="images/screenshots/100006-1.png" imagetype="1" width="720" height="720"/>
         </images>
